@@ -41,6 +41,20 @@ npm run build    # type-check + production build
 npm run preview  # serve the production build
 ```
 
+## Run with Docker
+
+Multi-stage build: Node 22 compiles the app, nginx serves the static output
+(~50 MB final image, SPA fallback and asset caching preconfigured).
+
+```bash
+docker build -t irieauto .
+docker run -p 8080:80 irieauto
+# or
+docker compose up -d
+```
+
+Then open http://localhost:8080.
+
 ## Next step
 
 Integrate Lovable Cloud (or Supabase) for authentication, persistent data,
