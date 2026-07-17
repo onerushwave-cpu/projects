@@ -25,17 +25,17 @@ function Logo({ compact }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5 select-none">
       <div
-        className="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-cream-50 p-0.5"
-        style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 6px rgba(0,0,0,0.35)' }}
+        className="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-white p-0.5 border border-ice-200"
+        style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 6px rgba(28,36,48,0.12)' }}
       >
         <img src="logo.svg" alt="IrieAuto logo" className="w-full h-full object-contain" draggable={false} />
       </div>
       {!compact && (
         <div className="leading-none">
-          <p className="font-display font-bold text-[17px] text-cream-50 tracking-tight">
-            Irie<span className="text-gold-400">Auto</span>
+          <p className="font-display font-bold text-[17px] text-ink tracking-tight">
+            Irie<span className="text-azure-600">Auto</span>
           </p>
-          <p className="text-[10px] text-forest-200/70 mt-1 font-medium tracking-wide">DRIVE YOUR IRIE</p>
+          <p className="text-[10px] text-ink-faint mt-1 font-medium tracking-wide">DRIVE YOUR IRIE</p>
         </div>
       )}
     </div>
@@ -53,20 +53,17 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-screen flex">
       {/* ---- Desktop sidebar ---- */}
       <aside
-        className={`hidden lg:flex flex-col fixed inset-y-0 left-0 z-40 shadow-sidebar transition-[width] duration-300 ${
+        className={`hidden lg:flex flex-col fixed inset-y-0 left-0 z-40 bg-white border-r border-ice-200 shadow-sidebar transition-[width] duration-300 ${
           collapsed ? 'w-[76px]' : 'w-[248px]'
         }`}
-        style={{
-          background: 'linear-gradient(175deg, #0E4E31 0%, #0A3D2A 40%, #072B1E 100%)',
-          transitionTimingFunction: 'cubic-bezier(0.22,1,0.36,1)',
-        }}
+        style={{ transitionTimingFunction: 'cubic-bezier(0.22,1,0.36,1)' }}
       >
         <div className={`flex items-center h-[72px] shrink-0 ${collapsed ? 'justify-center px-0' : 'justify-between px-5'}`}>
           <Logo compact={collapsed} />
           {!collapsed && (
             <button
               onClick={() => setCollapsed(true)}
-              className="w-7 h-7 rounded-lg grid place-items-center text-forest-200/70 hover:text-cream-50 hover:bg-white/10 transition-colors"
+              className="w-7 h-7 rounded-lg grid place-items-center text-ink-faint hover:text-ink hover:bg-ice-100 transition-colors"
               aria-label="Collapse sidebar"
             >
               <ChevronLeft size={16} />
@@ -88,7 +85,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Icon size={18} strokeWidth={2.1} className="shrink-0" />
               {!collapsed && <span>{label}</span>}
               {!collapsed && to === '/messages' && unread > 0 && (
-                <span className="ml-auto text-[10px] font-bold bg-gold-400 text-forest-900 rounded-full px-1.5 py-0.5 min-w-[18px] text-center shadow-sm">
+                <span className="ml-auto text-[10px] font-bold bg-azure-500 text-white rounded-full px-1.5 py-0.5 min-w-[18px] text-center shadow-sm">
                   {unread}
                 </span>
               )}
@@ -99,19 +96,19 @@ export default function Layout({ children }: { children: ReactNode }) {
         {collapsed ? (
           <button
             onClick={() => setCollapsed(false)}
-            className="mx-auto mb-5 w-9 h-9 rounded-xl grid place-items-center text-forest-200/70 hover:text-cream-50 hover:bg-white/10 transition-colors"
+            className="mx-auto mb-5 w-9 h-9 rounded-xl grid place-items-center text-ink-faint hover:text-ink hover:bg-ice-100 transition-colors"
             aria-label="Expand sidebar"
           >
             <Menu size={17} />
           </button>
         ) : (
           <div className="px-4 pb-5">
-            <div className="rounded-xl p-3.5 panel-frost border border-white/10" style={{ background: 'rgba(255,255,255,0.06)' }}>
-              <p className="text-xs font-semibold text-cream-50">Irie Auto Works</p>
-              <p className="text-[11px] text-forest-200/70 mt-0.5">12 Molynes Road, Kgn 10</p>
+            <div className="rounded-xl p-3.5 bg-ice-100 border border-ice-200">
+              <p className="text-xs font-semibold text-ink">Irie Auto Works</p>
+              <p className="text-[11px] text-ink-mute mt-0.5">12 Molynes Road, Kgn 10</p>
               <div className="flex items-center gap-1.5 mt-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" aria-hidden />
-                <p className="text-[11px] text-gold-200 font-medium">Open · closes 5:30 PM</p>
+                <span className="w-1.5 h-1.5 rounded-full bg-forest-400 animate-pulse" aria-hidden />
+                <p className="text-[11px] text-ink-soft font-medium">Open · closes 5:30 PM</p>
               </div>
             </div>
           </div>
@@ -126,7 +123,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         style={{ transitionTimingFunction: 'cubic-bezier(0.22,1,0.36,1)' }}
       >
         {/* Top bar */}
-        <header className="sticky top-0 z-30 panel-frost border-b border-cream-200/80">
+        <header className="sticky top-0 z-30 panel-frost border-b border-ice-200/80">
           <div className="flex items-center justify-between h-[60px] px-4 md:px-7">
             <div className="flex items-center gap-3 lg:hidden">
               <img src="logo.svg" alt="IrieAuto logo" className="w-9 h-9 object-contain" draggable={false} />
@@ -139,18 +136,18 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
             <div className="flex items-center gap-3">
               <button
-                className="relative w-9 h-9 rounded-xl bg-white border border-cream-300 shadow-card grid place-items-center text-ink-soft hover:text-ink card3d-press transition-colors"
+                className="relative w-9 h-9 rounded-xl bg-white border border-ice-300 shadow-card grid place-items-center text-ink-soft hover:text-ink card3d-press transition-colors"
                 aria-label="Notifications"
               >
                 <Bell size={16} />
-                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-gold-400 border-2 border-white" aria-hidden />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-azure-400 border-2 border-white" aria-hidden />
               </button>
               <div className="flex items-center gap-2.5">
                 <div
-                  className="w-9 h-9 rounded-xl grid place-items-center font-display font-bold text-sm text-forest-900 gold-sheen"
+                  className="w-9 h-9 rounded-xl grid place-items-center font-display font-bold text-sm text-white sheen"
                   style={{
-                    background: 'linear-gradient(145deg, #E8CF7E, #C39A22)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,240,190,0.8), inset 0 -2px 3px rgba(122,87,11,0.35), 0 2px 6px rgba(192,138,16,0.3)',
+                    background: 'linear-gradient(145deg, #4E92E4, #1F5FB2)',
+                    boxShadow: 'inset 0 1px 0 rgba(216,233,252,0.6), inset 0 -2px 3px rgba(16,46,87,0.4), 0 2px 6px rgba(46,119,208,0.3)',
                   }}
                 >
                   MT
@@ -171,7 +168,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       {/* ---- Mobile bottom nav ---- */}
       <nav
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 panel-frost border-t border-cream-200 shadow-bottomnav pb-safe"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 panel-frost border-t border-ice-200 shadow-bottomnav pb-safe"
         aria-label="Primary"
       >
         <div className="grid grid-cols-5 px-2 py-1.5">
@@ -182,7 +179,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               end={to === '/'}
               className={({ isActive }) =>
                 `flex flex-col items-center gap-0.5 py-1.5 rounded-xl transition-all duration-200 active:scale-90 ${
-                  isActive ? 'text-forest-700' : 'text-ink-faint'
+                  isActive ? 'text-azure-700' : 'text-ink-faint'
                 }`
               }
             >
@@ -190,7 +187,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <>
                   <span
                     className={`grid place-items-center w-10 h-7 rounded-lg transition-all duration-200 ${
-                      isActive ? 'bg-forest-50 shadow-pressed' : ''
+                      isActive ? 'bg-azure-50 shadow-pressed' : ''
                     }`}
                   >
                     <Icon size={19} strokeWidth={isActive ? 2.4 : 2} />

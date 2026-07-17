@@ -46,9 +46,9 @@ const chipStyles: Record<string, string> = {
   green: 'bg-forest-50 text-forest-700 border border-forest-100',
   gold: 'bg-gold-50 text-gold-700 border border-gold-100',
   red: 'bg-[#FBEAE8] text-[#8F2D23] border border-[#F3D3CF]',
-  blue: 'bg-[#EAF0F8] text-[#2D5286] border border-[#D6E1F0]',
-  gray: 'bg-cream-100 text-ink-soft border border-cream-300',
-  sage: 'bg-sage-100 text-forest-800 border border-sage-200',
+  blue: 'bg-azure-50 text-azure-700 border border-azure-100',
+  gray: 'bg-ice-100 text-ink-soft border border-ice-300',
+  silver: 'bg-silver-100 text-silver-700 border border-silver-200',
 }
 
 export function Chip({ tone = 'gray', children }: { tone?: keyof typeof chipStyles; children: ReactNode }) {
@@ -145,7 +145,7 @@ export function SearchBox({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="inset-well w-full pl-10 pr-4 py-2.5 text-sm bg-cream-100 placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-gold-400/60 rounded-xl"
+        className="inset-well w-full pl-10 pr-4 py-2.5 text-sm bg-ice-100 placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-azure-400/60 rounded-xl"
       />
     </div>
   )

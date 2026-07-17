@@ -25,7 +25,7 @@ function TiltCard({ v, active, onClick }: { v: Vehicle; active: boolean; onClick
         }}
         onMouseLeave={() => setStyle({})}
         className={`card3d w-full text-left overflow-hidden will-change-transform ${
-          active ? 'ring-2 ring-gold-400' : ''
+          active ? 'ring-2 ring-azure-400' : ''
         }`}
         style={{ ...style, transition: 'transform 0.2s ease-out, box-shadow 0.2s ease-out' }}
         aria-pressed={active}
@@ -59,7 +59,7 @@ function TiltCard({ v, active, onClick }: { v: Vehicle; active: boolean; onClick
           <p className="text-xs text-ink-mute mt-0.5">
             {v.year} · {v.color} · {customerById(v.customerId).name}
           </p>
-          <div className="flex items-center justify-between mt-3 pt-3 border-t border-cream-200 text-[11px] text-ink-soft">
+          <div className="flex items-center justify-between mt-3 pt-3 border-t border-ice-200 text-[11px] text-ink-soft">
             <span className="inline-flex items-center gap-1"><Gauge size={12} className="text-ink-faint" aria-hidden />{(v.mileageKm / 1000).toFixed(0)}K km</span>
             <span className="inline-flex items-center gap-1"><ShieldCheck size={12} className="text-ink-faint" aria-hidden />fit {shortDate(v.fitnessExpiry)}</span>
           </div>
@@ -85,7 +85,7 @@ export default function Vehicles() {
       <PageHeader
         title="Vehicles"
         subtitle={`${vehicles.length} vehicles on file`}
-        actions={<button className="btn-gold gold-sheen"><Plus size={15} aria-hidden /> Add vehicle</button>}
+        actions={<button className="btn-primary sheen"><Plus size={15} aria-hidden /> Add vehicle</button>}
       />
 
       <div className="mb-5 max-w-sm animate-slide-up">
@@ -129,11 +129,11 @@ export default function Vehicles() {
             <h3 className="font-semibold text-ink text-sm">Service history</h3>
             <Chip tone="green">{jmd(totalSpent, { compact: true })} total</Chip>
           </div>
-          <ol className="relative border-l-2 border-cream-300 ml-1.5 space-y-4 pt-1">
+          <ol className="relative border-l-2 border-ice-300 ml-1.5 space-y-4 pt-1">
             {sel.history.map((h) => (
               <li key={h.date} className="pl-4 relative">
                 <span
-                  className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-gradient-to-b from-forest-400 to-forest-600 border-2 border-white"
+                  className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-gradient-to-b from-azure-400 to-azure-600 border-2 border-white"
                   style={{ boxShadow: '0 1px 3px rgba(10,61,42,0.4)' }}
                   aria-hidden
                 />

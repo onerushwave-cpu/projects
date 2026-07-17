@@ -43,7 +43,7 @@ export default function Appointments() {
               value={view}
               onChange={setView}
             />
-            <button className="btn-gold gold-sheen"><Plus size={15} aria-hidden /> Book</button>
+            <button className="btn-primary sheen"><Plus size={15} aria-hidden /> Book</button>
           </>
         }
       />
@@ -80,15 +80,15 @@ export default function Appointments() {
                     onClick={() => setSelected(date)}
                     className={`relative rounded-xl aspect-square md:aspect-[5/4] p-1.5 text-left transition-all duration-150 active:scale-95 ${
                       isSel
-                        ? 'bg-gradient-to-b from-forest-500 to-forest-700 text-white shadow-btn-forest'
+                        ? 'bg-gradient-to-b from-azure-400 to-azure-600 text-white shadow-btn-azure'
                         : isToday
-                          ? 'bg-gold-50 border border-gold-200 text-ink hover:border-gold-400'
-                          : 'bg-cream-50 border border-cream-200 text-ink-soft hover:border-cream-400 hover:bg-white'
+                          ? 'bg-azure-50 border border-azure-200 text-ink hover:border-azure-400'
+                          : 'bg-ice-50 border border-ice-200 text-ink-soft hover:border-ice-400 hover:bg-white'
                     }`}
                     aria-label={`${fullDate(date)}, ${appts.length} appointments`}
                     aria-pressed={isSel}
                   >
-                    <span className={`text-xs font-semibold tabular ${isSel ? 'text-white' : isToday ? 'text-gold-700' : ''}`}>
+                    <span className={`text-xs font-semibold tabular ${isSel ? 'text-white' : isToday ? 'text-azure-700' : ''}`}>
                       {day}
                     </span>
                     {appts.length > 0 && (
@@ -96,7 +96,7 @@ export default function Appointments() {
                         {appts.slice(0, 3).map((a) => (
                           <span
                             key={a.id}
-                            className={`h-1 flex-1 rounded-full ${isSel ? 'bg-gold-300' : 'bg-forest-400'}`}
+                            className={`h-1 flex-1 rounded-full ${isSel ? 'bg-white/80' : 'bg-azure-400'}`}
                             aria-hidden
                           />
                         ))}
@@ -118,9 +118,9 @@ export default function Appointments() {
                 const c = customerById(a.customerId)
                 const v = vehicleById(a.vehicleId)
                 return (
-                  <div key={a.id} className="rounded-xl border border-cream-200 bg-cream-50 p-3.5 card3d-hover transition-all">
+                  <div key={a.id} className="rounded-xl border border-ice-200 bg-ice-50 p-3.5 card3d-hover transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="font-display font-bold text-forest-700 tabular">{a.time}</span>
+                      <span className="font-display font-bold text-azure-700 tabular">{a.time}</span>
                       <Chip tone={a.status === 'confirmed' ? 'green' : a.status === 'pending' ? 'gold' : 'red'}>
                         {a.status === 'no_show' ? 'no-show' : a.status}
                       </Chip>
@@ -134,7 +134,7 @@ export default function Appointments() {
                 )
               })}
               {dayAppts.length === 0 && (
-                <button className="w-full rounded-xl border-2 border-dashed border-cream-300 py-8 text-xs font-medium text-ink-faint hover:border-gold-400 hover:text-gold-600 hover:bg-gold-50/40 transition-all">
+                <button className="w-full rounded-xl border-2 border-dashed border-ice-300 py-8 text-xs font-medium text-ink-faint hover:border-azure-400 hover:text-azure-600 hover:bg-azure-50/40 transition-all">
                   + Book this day
                 </button>
               )}
@@ -143,15 +143,15 @@ export default function Appointments() {
         </div>
       ) : (
         <Card className="overflow-hidden animate-slide-up">
-          <div className="divide-y divide-cream-200">
+          <div className="divide-y divide-ice-200">
             {upcoming.map((a) => {
               const c = customerById(a.customerId)
               const v = vehicleById(a.vehicleId)
               return (
-                <div key={a.id} className="flex items-center gap-4 px-5 py-4 hover:bg-cream-50 transition-colors">
+                <div key={a.id} className="flex items-center gap-4 px-5 py-4 hover:bg-ice-50 transition-colors">
                   <div className="inset-well rounded-xl px-3 py-2 text-center min-w-[74px]">
                     <p className="text-[11px] font-bold text-ink-mute uppercase">{fullDate(a.date).split(',')[0]}</p>
-                    <p className="text-sm font-bold text-forest-700 tabular">{a.time}</p>
+                    <p className="text-sm font-bold text-azure-700 tabular">{a.time}</p>
                   </div>
                   <Avatar name={c.name} size={38} />
                   <div className="min-w-0 flex-1">

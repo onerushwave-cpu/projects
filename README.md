@@ -1,8 +1,8 @@
 # IrieAuto — Shop Operating System 🇯🇲
 
 A premium, production-grade v1 of a complete mechanic shop operating system built
-for Jamaican auto repair businesses. Deep forest green, metallic gold, and warm
-off-white with a modern, subtle-3D interface.
+for Jamaican auto repair businesses. Calm, simple, and welcoming: bright blue and
+white with a hint of silver, in a modern, subtle-3D interface.
 
 ## Pages
 
@@ -23,9 +23,10 @@ off-white with a modern, subtle-3D interface.
 
 - **React 18 + TypeScript + Vite**
 - **Tailwind CSS** with a custom 3D design system (soft extruded cards, micro-bevels,
-  gold sheen, frosted panels)
+  light sheen, frosted panels); green/amber/red are reserved for status meaning
+  (pass / warn / fail, paid / overdue)
 - **Custom SVG charts** — palette validated for color-vision-deficiency safety and
-  contrast (green `#1E7A4A`, gold `#C08A10`, blue `#3E6FB0`, clay `#B85C4A`)
+  contrast (blue `#2E77D0`, gold `#C08A10`, green `#1E7A4A`, violet `#8A5BC8`)
 - **Sora** headings / **Inter** UI text
 - Fully responsive: collapsible sidebar on desktop, 3D pressed bottom nav on mobile
 - Realistic Jamaican mock data: plates, JMD formatting, GCT (15%), local suppliers

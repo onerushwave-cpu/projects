@@ -54,7 +54,7 @@ export default function Invoices() {
                 if (first) setSelId(first.id)
               }}
             />
-            <button className="btn-gold gold-sheen"><Plus size={15} aria-hidden /> New</button>
+            <button className="btn-primary sheen"><Plus size={15} aria-hidden /> New</button>
           </>
         }
       />
@@ -62,14 +62,14 @@ export default function Invoices() {
       <div className="grid lg:grid-cols-5 gap-5 items-start">
         {/* List */}
         <Card className="lg:col-span-2 overflow-hidden animate-slide-up">
-          <div className="divide-y divide-cream-200 max-h-[680px] overflow-y-auto">
+          <div className="divide-y divide-ice-200 max-h-[680px] overflow-y-auto">
             {list.map((inv) => {
               const cc = customerById(inv.customerId)
               return (
                 <button
                   key={inv.id}
                   onClick={() => setSelId(inv.id)}
-                  className={`w-full px-4 py-3.5 text-left transition-colors ${inv.id === selId ? 'bg-forest-50/70' : 'hover:bg-cream-50'}`}
+                  className={`w-full px-4 py-3.5 text-left transition-colors ${inv.id === selId ? 'bg-azure-50/70' : 'hover:bg-ice-50'}`}
                   aria-pressed={inv.id === selId}
                 >
                   <div className="flex items-center justify-between">
@@ -93,28 +93,28 @@ export default function Invoices() {
           <Card className="overflow-hidden animate-slide-up">
             {/* Letterhead */}
             <div
-              className="px-6 py-5 text-cream-50 flex flex-wrap items-start justify-between gap-3"
-              style={{ background: 'linear-gradient(120deg, #0E4E31, #072B1E)' }}
+              className="px-6 py-5 text-ice-50 flex flex-wrap items-start justify-between gap-3"
+              style={{ background: 'linear-gradient(120deg, #1F5FB2, #102E57)' }}
             >
               <div className="flex items-center gap-3">
-                <span className="w-12 h-12 rounded-xl bg-cream-50 p-1 grid place-items-center shrink-0">
+                <span className="w-12 h-12 rounded-xl bg-ice-50 p-1 grid place-items-center shrink-0">
                   <img src="logo.svg" alt="IrieAuto logo" className="w-full h-full object-contain" draggable={false} />
                 </span>
                 <div>
                   <p className="font-display font-bold text-lg">
-                    Irie<span className="text-gold-400">Auto</span> · {sel.kind === 'estimate' ? 'Estimate' : 'Invoice'}
+                    Irie<span className="text-azure-200">Auto</span> · {sel.kind === 'estimate' ? 'Estimate' : 'Invoice'}
                   </p>
-                  <p className="text-xs text-forest-200/80 mt-1">{shop.name} · {shop.address}</p>
-                  <p className="text-xs text-forest-200/80">{shop.phone} · TRN {shop.trn}</p>
+                  <p className="text-xs text-azure-100/80 mt-1">{shop.name} · {shop.address}</p>
+                  <p className="text-xs text-azure-100/80">{shop.phone} · TRN {shop.trn}</p>
                 </div>
               </div>
               <div className="text-right">
                 <p className="font-display font-bold text-xl tabular">{sel.number}</p>
-                <p className="text-xs text-forest-200/80 mt-1">Issued {shortDate(sel.date)} · Due {shortDate(sel.due)}</p>
+                <p className="text-xs text-azure-100/80 mt-1">Issued {shortDate(sel.date)} · Due {shortDate(sel.due)}</p>
               </div>
             </div>
 
-            <div className="px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-cream-200 bg-cream-50">
+            <div className="px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-ice-200 bg-ice-50">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-ink-faint">Billed to</p>
                 <p className="text-sm font-semibold text-ink mt-0.5">{c.name}</p>
@@ -130,19 +130,19 @@ export default function Invoices() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[480px]">
                 <thead>
-                  <tr className="border-b border-cream-200">
+                  <tr className="border-b border-ice-200">
                     <th className="table-head">Description</th>
                     <th className="table-head text-right">Qty</th>
                     <th className="table-head text-right">Unit</th>
                     <th className="table-head text-right">Amount</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-cream-200">
+                <tbody className="divide-y divide-ice-200">
                   {sel.lines.map((l, i) => (
                     <tr key={i}>
                       <td className="table-cell">
                         <span className="text-ink">{l.desc}</span>
-                        <Chip tone={l.type === 'labour' ? 'sage' : 'gray'}>{l.type}</Chip>
+                        <Chip tone={l.type === 'labour' ? 'silver' : 'gray'}>{l.type}</Chip>
                       </td>
                       <td className="table-cell text-right tabular text-ink-soft">{l.qty}</td>
                       <td className="table-cell text-right tabular text-ink-soft">{jmd(l.unit)}</td>
@@ -154,11 +154,11 @@ export default function Invoices() {
             </div>
 
             {/* Totals */}
-            <div className="px-6 py-4 bg-cream-50 border-t border-cream-200">
+            <div className="px-6 py-4 bg-ice-50 border-t border-ice-200">
               <div className="ml-auto max-w-[280px] space-y-1.5 text-sm">
                 <div className="flex justify-between text-ink-soft"><span>Subtotal</span><span className="tabular">{jmd(subtotal)}</span></div>
                 <div className="flex justify-between text-ink-soft"><span>GCT (15%)</span><span className="tabular">{jmd(gct)}</span></div>
-                <div className="flex justify-between font-bold text-ink text-base pt-1.5 border-t border-cream-300">
+                <div className="flex justify-between font-bold text-ink text-base pt-1.5 border-t border-ice-300">
                   <span>Total</span><span className="tabular">{jmd(total)}</span>
                 </div>
                 {sel.amountPaid > 0 && (
@@ -174,7 +174,7 @@ export default function Invoices() {
                 )}
               </div>
               <div className="flex flex-wrap gap-2.5 mt-5">
-                <button className="btn-gold gold-sheen"><Send size={14} aria-hidden /> Send via WhatsApp</button>
+                <button className="btn-primary sheen"><Send size={14} aria-hidden /> Send via WhatsApp</button>
                 <button className="btn-ghost"><Printer size={14} aria-hidden /> Print</button>
               </div>
             </div>
@@ -189,17 +189,17 @@ export default function Invoices() {
                   key={m.name}
                   className={`flex items-center gap-3 rounded-xl border p-3 transition-all ${
                     sel.paidVia === m.name
-                      ? 'border-gold-300 bg-gold-50 shadow-card'
-                      : 'border-cream-200 bg-cream-50'
+                      ? 'border-azure-300 bg-azure-50 shadow-card'
+                      : 'border-ice-200 bg-ice-50'
                   }`}
                 >
-                  <span className="w-9 h-9 rounded-lg inset-well grid place-items-center text-forest-600">
+                  <span className="w-9 h-9 rounded-lg inset-well grid place-items-center text-azure-600">
                     <m.icon size={16} aria-hidden />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[13px] font-semibold text-ink flex items-center gap-2">
                       {m.name}
-                      {sel.paidVia === m.name && <Chip tone="gold">used</Chip>}
+                      {sel.paidVia === m.name && <Chip tone="blue">used</Chip>}
                     </p>
                     <p className="text-[11px] text-ink-mute truncate">{m.hint}</p>
                   </div>

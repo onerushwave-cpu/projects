@@ -26,22 +26,22 @@ export default function Customers() {
       <PageHeader
         title="Customers"
         subtitle={`${customers.length} on file · ${customers.filter((c) => c.tags.includes('VIP')).length} VIP · ${customers.filter((c) => c.tags.includes('Fleet')).length} fleet accounts`}
-        actions={<button className="btn-gold gold-sheen"><Plus size={15} aria-hidden /> Add customer</button>}
+        actions={<button className="btn-primary sheen"><Plus size={15} aria-hidden /> Add customer</button>}
       />
 
       <div className="grid lg:grid-cols-5 gap-5 items-start">
         {/* List */}
         <Card className="lg:col-span-2 overflow-hidden animate-slide-up">
-          <div className="p-4 border-b border-cream-200">
+          <div className="p-4 border-b border-ice-200">
             <SearchBox value={q} onChange={setQ} placeholder="Search name, area, or plate…" />
           </div>
-          <div className="divide-y divide-cream-200 max-h-[620px] overflow-y-auto">
+          <div className="divide-y divide-ice-200 max-h-[620px] overflow-y-auto">
             {filtered.map((c) => (
               <button
                 key={c.id}
                 onClick={() => setSelectedId(c.id)}
                 className={`w-full flex items-center gap-3 px-4 py-3.5 text-left transition-colors ${
-                  c.id === selectedId ? 'bg-forest-50/70' : 'hover:bg-cream-50'
+                  c.id === selectedId ? 'bg-azure-50/70' : 'hover:bg-ice-50'
                 }`}
                 aria-pressed={c.id === selectedId}
               >
@@ -50,14 +50,14 @@ export default function Customers() {
                   <p className="text-sm font-semibold text-ink flex items-center gap-2">
                     {c.name}
                     {c.tags.map((t) => (
-                      <Chip key={t} tone={t === 'VIP' ? 'gold' : t === 'Fleet' ? 'blue' : 'sage'}>{t}</Chip>
+                      <Chip key={t} tone={t === 'VIP' ? 'gold' : t === 'Fleet' ? 'blue' : 'silver'}>{t}</Chip>
                     ))}
                   </p>
                   <p className="text-xs text-ink-mute mt-0.5 truncate">
                     {c.area} · {c.vehicleIds.length} vehicle{c.vehicleIds.length > 1 ? 's' : ''} · last visit {shortDate(c.lastVisit)}
                   </p>
                 </div>
-                <ChevronRight size={15} className={`shrink-0 ${c.id === selectedId ? 'text-forest-500' : 'text-ink-faint'}`} aria-hidden />
+                <ChevronRight size={15} className={`shrink-0 ${c.id === selectedId ? 'text-azure-500' : 'text-ink-faint'}`} aria-hidden />
               </button>
             ))}
             {filtered.length === 0 && <EmptyState title="No customers found" body="Try a different name, area, or plate number." />}
@@ -73,7 +73,7 @@ export default function Customers() {
                 <h2 className="font-display font-bold text-xl text-ink flex items-center gap-2 flex-wrap">
                   {sel.name}
                   {sel.tags.map((t) => (
-                    <Chip key={t} tone={t === 'VIP' ? 'gold' : t === 'Fleet' ? 'blue' : 'sage'}>{t}</Chip>
+                    <Chip key={t} tone={t === 'VIP' ? 'gold' : t === 'Fleet' ? 'blue' : 'silver'}>{t}</Chip>
                   ))}
                 </h2>
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-2 text-[13px] text-ink-soft">
@@ -84,7 +84,7 @@ export default function Customers() {
               </div>
               <div className="flex gap-2">
                 <button className="btn-ghost !px-3"><MessageSquare size={14} aria-hidden /> Message</button>
-                <button className="btn-forest !px-3"><CalendarPlus size={14} aria-hidden /> Book</button>
+                <button className="btn-primary !px-3"><CalendarPlus size={14} aria-hidden /> Book</button>
               </div>
             </div>
 
@@ -101,19 +101,19 @@ export default function Customers() {
               ))}
             </div>
 
-            <div className="mt-5 rounded-xl bg-gold-50 border border-gold-100 p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-gold-700 mb-1">Shop notes</p>
+            <div className="mt-5 rounded-xl bg-azure-50 border border-azure-100 p-4">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-azure-700 mb-1">Shop notes</p>
               <p className="text-[13px] text-ink-soft leading-relaxed">{sel.notes}</p>
             </div>
           </Card>
 
           <Card className="overflow-hidden animate-slide-up">
             <h3 className="px-5 pt-4 pb-3 font-semibold text-ink text-[15px]">Vehicles</h3>
-            <div className="divide-y divide-cream-200">
+            <div className="divide-y divide-ice-200">
               {sel.vehicleIds.map((vid) => {
                 const v = vehicleById(vid)
                 return (
-                  <div key={vid} className="flex items-center gap-4 px-5 py-4 hover:bg-cream-50 transition-colors">
+                  <div key={vid} className="flex items-center gap-4 px-5 py-4 hover:bg-ice-50 transition-colors">
                     <Plate plate={v.plate} />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-ink">{v.year} {v.make} {v.model}</p>

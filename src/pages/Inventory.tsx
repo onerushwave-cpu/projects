@@ -25,7 +25,7 @@ export default function Inventory() {
       <PageHeader
         title="Parts Inventory"
         subtitle={`${parts.length} SKUs · ${jmd(stockValue, { compact: true })} at cost · ${lowCount} below reorder point`}
-        actions={<button className="btn-gold gold-sheen"><Plus size={15} aria-hidden /> Add part</button>}
+        actions={<button className="btn-primary sheen"><Plus size={15} aria-hidden /> Add part</button>}
       />
 
       <div className="flex flex-wrap items-center gap-3 mb-5 animate-slide-up">
@@ -45,7 +45,7 @@ export default function Inventory() {
       <Card className="overflow-hidden animate-slide-up">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px]">
-            <thead className="bg-cream-50 border-b border-cream-200">
+            <thead className="bg-ice-50 border-b border-ice-200">
               <tr>
                 <th className="table-head">Part</th>
                 <th className="table-head">Category</th>
@@ -56,17 +56,17 @@ export default function Inventory() {
                 <th className="table-head text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-cream-200">
+            <tbody className="divide-y divide-ice-200">
               {filtered.map((p) => {
                 const low = p.stock <= p.reorderAt
                 const critical = p.stock <= Math.ceil(p.reorderAt / 2)
                 return (
-                  <tr key={p.id} className="hover:bg-cream-50 transition-colors">
+                  <tr key={p.id} className="hover:bg-ice-50 transition-colors">
                     <td className="table-cell">
                       <p className="font-medium text-ink">{p.name}</p>
                       <p className="text-[11px] text-ink-mute mt-0.5 tabular">{p.sku} · {p.location}</p>
                     </td>
-                    <td className="table-cell"><Chip tone="sage">{p.category}</Chip></td>
+                    <td className="table-cell"><Chip tone="silver">{p.category}</Chip></td>
                     <td className="table-cell text-[13px] text-ink-soft">{p.supplier}</td>
                     <td className="table-cell min-w-[160px]">
                       <div className="flex items-center gap-2 mb-1.5">
@@ -91,7 +91,7 @@ export default function Inventory() {
                     <td className="table-cell text-right tabular text-ink-soft">{jmd(p.costPrice)}</td>
                     <td className="table-cell text-right tabular font-medium text-ink">{jmd(p.sellPrice)}</td>
                     <td className="table-cell text-right">
-                      <button className={`${low ? 'btn-forest' : 'btn-ghost'} !px-3 !py-1.5 !text-xs`}>
+                      <button className={`${low ? 'btn-primary' : 'btn-ghost'} !px-3 !py-1.5 !text-xs`}>
                         <PackagePlus size={13} aria-hidden /> Reorder
                       </button>
                     </td>

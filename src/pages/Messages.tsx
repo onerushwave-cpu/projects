@@ -3,7 +3,7 @@ import { SendHorizonal, Phone } from 'lucide-react'
 import { Card, PageHeader, Chip, Avatar } from '../components/ui'
 import { threads, customerById } from '../data/mock'
 
-const CHANNEL_TONE = { WhatsApp: 'green', SMS: 'blue', 'In-app': 'gold' } as const
+const CHANNEL_TONE = { WhatsApp: 'green', SMS: 'blue', 'In-app': 'silver' } as const
 
 export default function Messages() {
   const [selId, setSelId] = useState(threads[0].id)
@@ -40,7 +40,7 @@ export default function Messages() {
       <div className="grid lg:grid-cols-3 gap-5 items-start">
         {/* Thread list */}
         <Card className="overflow-hidden animate-slide-up">
-          <div className="divide-y divide-cream-200 max-h-[640px] overflow-y-auto">
+          <div className="divide-y divide-ice-200 max-h-[640px] overflow-y-auto">
             {threads.map((t) => {
               const tc = customerById(t.customerId)
               const last = t.messages[t.messages.length - 1]
@@ -49,7 +49,7 @@ export default function Messages() {
                   key={t.id}
                   onClick={() => setSelId(t.id)}
                   className={`w-full flex items-start gap-3 px-4 py-3.5 text-left transition-colors ${
-                    t.id === selId ? 'bg-forest-50/70' : 'hover:bg-cream-50'
+                    t.id === selId ? 'bg-azure-50/70' : 'hover:bg-ice-50'
                   }`}
                   aria-pressed={t.id === selId}
                 >
@@ -65,7 +65,7 @@ export default function Messages() {
                     <div className="flex items-center gap-2 mt-1.5">
                       <Chip tone={CHANNEL_TONE[t.channel]}>{t.channel}</Chip>
                       {t.unread > 0 && (
-                        <span className="text-[10px] font-bold bg-gold-400 text-forest-900 rounded-full px-1.5 py-0.5 min-w-[18px] text-center">
+                        <span className="text-[10px] font-bold bg-azure-500 text-white rounded-full px-1.5 py-0.5 min-w-[18px] text-center">
                           {t.unread}
                         </span>
                       )}
@@ -79,7 +79,7 @@ export default function Messages() {
 
         {/* Conversation */}
         <Card className="lg:col-span-2 flex flex-col h-[640px] animate-slide-up overflow-hidden">
-          <div className="flex items-center gap-3 px-5 py-3.5 border-b border-cream-200 bg-cream-50">
+          <div className="flex items-center gap-3 px-5 py-3.5 border-b border-ice-200 bg-ice-50">
             <Avatar name={c.name} size={38} />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-ink">{c.name}</p>
@@ -96,20 +96,20 @@ export default function Messages() {
                 <div
                   className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                     m.from === 'shop'
-                      ? 'text-cream-50 rounded-br-md'
-                      : 'bg-white border border-cream-200 text-ink rounded-bl-md shadow-card'
+                      ? 'text-ice-50 rounded-br-md'
+                      : 'bg-white border border-ice-200 text-ink rounded-bl-md shadow-card'
                   }`}
                   style={
                     m.from === 'shop'
                       ? {
-                          background: 'linear-gradient(145deg, #14603C, #0A3D2A)',
-                          boxShadow: 'inset 0 1px 0 rgba(115,176,148,0.35), 0 2px 6px rgba(10,61,42,0.25)',
+                          background: 'linear-gradient(145deg, #2E77D0, #1F5FB2)',
+                          boxShadow: 'inset 0 1px 0 rgba(216,233,252,0.35), 0 2px 6px rgba(25,78,147,0.25)',
                         }
                       : undefined
                   }
                 >
                   <p>{m.text}</p>
-                  <p className={`text-[10px] mt-1 tabular ${m.from === 'shop' ? 'text-forest-200/70' : 'text-ink-faint'}`}>
+                  <p className={`text-[10px] mt-1 tabular ${m.from === 'shop' ? 'text-azure-100/80' : 'text-ink-faint'}`}>
                     {m.at.slice(11)}
                   </p>
                 </div>
@@ -117,17 +117,17 @@ export default function Messages() {
             ))}
           </div>
 
-          <div className="px-4 py-3.5 border-t border-cream-200 bg-cream-50">
+          <div className="px-4 py-3.5 border-t border-ice-200 bg-ice-50">
             <div className="flex items-center gap-2.5">
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && send()}
                 placeholder={`Message ${c.name.split(' ')[0]}…`}
-                className="inset-well flex-1 px-4 py-2.5 text-sm bg-white placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-gold-400/60 rounded-xl"
+                className="inset-well flex-1 px-4 py-2.5 text-sm bg-white placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-azure-400/60 rounded-xl"
                 aria-label="Message text"
               />
-              <button onClick={send} className="btn-gold gold-sheen !px-3.5" aria-label="Send message">
+              <button onClick={send} className="btn-primary sheen !px-3.5" aria-label="Send message">
                 <SendHorizonal size={16} aria-hidden />
               </button>
             </div>

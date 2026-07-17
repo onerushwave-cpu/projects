@@ -41,7 +41,7 @@ export default function Analytics() {
               {t.delta}
             </p>
             <div className="mt-2 -mx-1">
-              <Sparkline data={t.spark} color={CHART.green} height={28} />
+              <Sparkline data={t.spark} color={CHART.blue} height={28} />
             </div>
           </Card>
         ))}
@@ -56,8 +56,8 @@ export default function Analytics() {
         <LineChart
           labels={revenueByMonth.map((m) => m.label)}
           series={[
-            { name: 'Revenue', color: CHART.green, values: revenueByMonth.map((m) => m.revenue) },
-            { name: 'Target', color: CHART.gold, values: revenueByMonth.map((m) => m.target) },
+            { name: 'Revenue', color: CHART.blue, values: revenueByMonth.map((m) => m.revenue) },
+            { name: 'Target', color: CHART.silver, values: revenueByMonth.map((m) => m.target) },
           ]}
           format={(v) => jmd(v)}
           height={260}
@@ -78,9 +78,9 @@ export default function Analytics() {
             <h2 className="font-semibold text-ink text-[15px]">Payments by method</h2>
             <p className="text-xs text-ink-mute mt-0.5">Share of collections, last 90 days</p>
           </div>
-          <HBarChart data={paymentMix} color={CHART.gold} format={(v) => `${v}%`} />
-          <p className="text-[11px] text-ink-mute mt-5 rounded-lg bg-gold-50 border border-gold-100 px-3 py-2">
-            Digital payments (Lynk + Quisk + PayPal) now cover <span className="font-semibold text-gold-700">59%</span> of
+          <HBarChart data={paymentMix} color={CHART.silver} format={(v) => `${v}%`} />
+          <p className="text-[11px] text-ink-mute mt-5 rounded-lg bg-azure-50 border border-azure-100 px-3 py-2">
+            Digital payments (Lynk + Quisk + PayPal) now cover <span className="font-semibold text-azure-700">59%</span> of
             collections — up from 41% a year ago.
           </p>
         </Card>
@@ -106,7 +106,7 @@ export default function Analytics() {
           </div>
           <div className="space-y-4">
             {techUtilization.map((t) => (
-              <div key={t.name} className="rounded-xl border border-cream-200 bg-cream-50 p-3.5">
+              <div key={t.name} className="rounded-xl border border-ice-200 bg-ice-50 p-3.5">
                 <div className="flex items-baseline justify-between mb-2">
                   <p className="text-sm font-semibold text-ink">{t.name}</p>
                   <p className="text-xs text-ink-mute tabular">
@@ -117,13 +117,13 @@ export default function Analytics() {
               </div>
             ))}
           </div>
-          <div className="mt-5 pt-4 border-t border-cream-200 flex items-center justify-between">
+          <div className="mt-5 pt-4 border-t border-ice-200 flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-ink-mute">Customer retention (12 mo)</p>
               <p className="font-display font-bold text-xl text-ink mt-0.5">{retention}%</p>
             </div>
             <div className="w-32">
-              <Meter value={retention} max={100} tone="gold" />
+              <Meter value={retention} max={100} tone="green" />
             </div>
           </div>
         </Card>

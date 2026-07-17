@@ -5,10 +5,10 @@ import { jmd, shortDate } from '../lib/format'
 import { jobs, customerById, vehicleById, JobStatus } from '../data/mock'
 
 const COLUMNS: { key: JobStatus; label: string; accent: string }[] = [
-  { key: 'intake', label: 'Intake', accent: '#97A29B' },
-  { key: 'diagnosing', label: 'Diagnosing', accent: '#3E6FB0' },
+  { key: 'intake', label: 'Intake', accent: '#93A1B3' },
+  { key: 'diagnosing', label: 'Diagnosing', accent: '#2E77D0' },
   { key: 'in_progress', label: 'In Progress', accent: '#C08A10' },
-  { key: 'waiting_parts', label: 'Waiting on Parts', accent: '#B85C4A' },
+  { key: 'waiting_parts', label: 'Waiting on Parts', accent: '#B3382C' },
   { key: 'ready', label: 'Ready', accent: '#1E7A4A' },
 ]
 
@@ -35,7 +35,7 @@ function JobCard({ jobId }: { jobId: string }) {
         <span className="text-[11px] text-ink-mute truncate">{v.year} {v.make} {v.model}</span>
       </div>
       <p className="text-[11px] text-ink-mute mt-2 line-clamp-2">{j.notes}</p>
-      <div className="flex items-center justify-between mt-3 pt-3 border-t border-cream-200">
+      <div className="flex items-center justify-between mt-3 pt-3 border-t border-ice-200">
         <span className="inline-flex items-center gap-1.5 text-[11px] text-ink-soft font-medium">
           <User2 size={12} className="text-ink-faint" aria-hidden />
           {j.techName}{j.bay ? ` · ${j.bay}` : ''}
@@ -67,7 +67,7 @@ export default function Jobs() {
               value={view}
               onChange={setView}
             />
-            <button className="btn-gold gold-sheen">
+            <button className="btn-primary sheen">
               <Plus size={15} aria-hidden /> New job
             </button>
           </>
@@ -89,7 +89,7 @@ export default function Jobs() {
                 </header>
                 {colJobs.map((j) => <JobCard key={j.id} jobId={j.id} />)}
                 {colJobs.length === 0 && (
-                  <div className="rounded-xl border-2 border-dashed border-cream-300 py-8 text-center text-xs text-ink-faint">
+                  <div className="rounded-xl border-2 border-dashed border-ice-300 py-8 text-center text-xs text-ink-faint">
                     Nothing here
                   </div>
                 )}
@@ -101,7 +101,7 @@ export default function Jobs() {
         <Card className="overflow-hidden animate-slide-up">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px]">
-              <thead className="bg-cream-50 border-b border-cream-200">
+              <thead className="bg-ice-50 border-b border-ice-200">
                 <tr>
                   <th className="table-head">Job</th>
                   <th className="table-head">Vehicle</th>
@@ -111,12 +111,12 @@ export default function Jobs() {
                   <th className="table-head text-right">Estimate</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-cream-200">
+              <tbody className="divide-y divide-ice-200">
                 {jobs.map((j) => {
                   const v = vehicleById(j.vehicleId)
                   const c = customerById(j.customerId)
                   return (
-                    <tr key={j.id} className="hover:bg-cream-50 transition-colors">
+                    <tr key={j.id} className="hover:bg-ice-50 transition-colors">
                       <td className="table-cell">
                         <p className="font-medium text-ink flex items-center gap-1.5">
                           {j.title}

@@ -11,8 +11,8 @@ function TriToggle({
   onChange: (v: InspectionResult) => void
 }) {
   const opts: { key: Exclude<InspectionResult, null>; label: string; icon: typeof Check; on: string }[] = [
-    { key: 'pass', label: 'Pass', icon: Check, on: 'bg-gradient-to-b from-forest-400 to-forest-600 text-white shadow-btn-forest' },
-    { key: 'warn', label: 'Warn', icon: TriangleAlert, on: 'bg-gradient-to-b from-gold-300 to-gold-500 text-forest-900 shadow-btn-gold' },
+    { key: 'pass', label: 'Pass', icon: Check, on: 'bg-gradient-to-b from-forest-400 to-forest-600 text-white' },
+    { key: 'warn', label: 'Warn', icon: TriangleAlert, on: 'bg-gradient-to-b from-gold-300 to-gold-500 text-ink' },
     { key: 'fail', label: 'Fail', icon: X, on: 'bg-gradient-to-b from-[#C9584B] to-[#9E3025] text-white' },
   ]
   return (
@@ -27,7 +27,18 @@ function TriToggle({
             aria-checked={active}
             onClick={() => onChange(active ? null : o.key)}
             className={active ? o.on : 'bg-transparent'}
-            style={active ? { boxShadow: o.key === 'fail' ? '0 1px 2px rgba(80,20,14,0.4), 0 4px 8px rgba(158,48,37,0.3), inset 0 1px 0 rgba(255,190,180,0.4), inset 0 -2px 3px rgba(80,20,14,0.4)' : undefined } : undefined}
+            style={
+              active
+                ? {
+                    boxShadow:
+                      o.key === 'fail'
+                        ? '0 1px 2px rgba(80,20,14,0.4), 0 4px 8px rgba(158,48,37,0.3), inset 0 1px 0 rgba(255,190,180,0.4), inset 0 -2px 3px rgba(80,20,14,0.4)'
+                        : o.key === 'pass'
+                          ? '0 1px 2px rgba(4,29,20,0.4), 0 4px 8px rgba(30,122,74,0.3), inset 0 1px 0 rgba(168,207,187,0.45), inset 0 -2px 3px rgba(4,29,20,0.45)'
+                          : '0 1px 2px rgba(92,65,9,0.35), 0 4px 8px rgba(192,138,16,0.3), inset 0 1px 0 rgba(255,235,180,0.6), inset 0 -2px 3px rgba(122,87,11,0.35)',
+                  }
+                : undefined
+            }
           >
             <span className="inline-flex items-center gap-1">
               <Icon size={12} strokeWidth={3} aria-hidden />
@@ -48,8 +59,8 @@ function PhotoZone({ label }: { label: string }) {
       onClick={() => inputRef.current?.click()}
       className={`relative rounded-xl overflow-hidden aspect-[4/3] w-full grid place-items-center transition-all duration-200 ${
         preview
-          ? 'border border-cream-300 shadow-card'
-          : 'border-2 border-dashed border-cream-300 hover:border-gold-400 hover:bg-gold-50/40 active:scale-[0.98]'
+          ? 'border border-ice-300 shadow-card'
+          : 'border-2 border-dashed border-ice-300 hover:border-azure-400 hover:bg-azure-50/40 active:scale-[0.98]'
       }`}
       aria-label={`Upload ${label} photo`}
     >
@@ -93,7 +104,7 @@ function SignaturePad() {
 
   return (
     <div>
-      <div className="inset-well rounded-xl overflow-hidden relative bg-white" style={{ background: '#FDFBF7' }}>
+      <div className="inset-well rounded-xl overflow-hidden relative" style={{ background: '#FBFDFF' }}>
         <canvas
           ref={canvasRef}
           width={560}
@@ -168,7 +179,7 @@ export default function Inspections() {
         title="Digital Inspection"
         subtitle={inspection.template}
         actions={
-          <button className="btn-gold gold-sheen">
+          <button className="btn-primary sheen">
             <Send size={14} aria-hidden /> Send report to customer
           </button>
         }
@@ -196,10 +207,10 @@ export default function Inspections() {
           {/* Checklist */}
           {sections.map(([section, list], si) => (
             <Card key={section} className="overflow-hidden animate-slide-up" >
-              <h2 className="px-5 pt-4 pb-3 text-xs font-bold uppercase tracking-wider text-ink-mute border-b border-cream-200 bg-cream-50">
+              <h2 className="px-5 pt-4 pb-3 text-xs font-bold uppercase tracking-wider text-ink-mute border-b border-ice-200 bg-ice-50">
                 {section}
               </h2>
-              <div className="divide-y divide-cream-200">
+              <div className="divide-y divide-ice-200">
                 {list.map((item) => (
                   <div key={item.id} className="flex items-center gap-3 px-5 py-3.5">
                     <div className="min-w-0 flex-1">

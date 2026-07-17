@@ -2,13 +2,16 @@ import { useLayoutEffect, useRef, useState } from 'react'
 
 /** Chart palette — validated (dataviz six checks) against white card surface. */
 export const CHART = {
-  green: '#1E7A4A',
+  blue: '#2E77D0',
   gold: '#C08A10',
-  blue: '#3E6FB0',
-  clay: '#B85C4A',
-  grid: '#EDE9E0',
-  axis: '#97A29B',
-  text: '#4A544E',
+  green: '#1E7A4A',
+  violet: '#8A5BC8',
+  /** De-emphasis / benchmark hue — not a categorical slot. */
+  silver: '#8494A6',
+  deep: '#194E93',
+  grid: '#E8EEF5',
+  axis: '#93A1B3',
+  text: '#465363',
   surface: '#FFFFFF',
 }
 
@@ -38,7 +41,7 @@ function niceTicks(max: number, count = 4): number[] {
 
 export function Sparkline({
   data,
-  color = CHART.green,
+  color = CHART.blue,
   height = 36,
 }: {
   data: number[]
@@ -72,7 +75,7 @@ export function Sparkline({
 export function ColumnChart({
   data,
   height = 220,
-  color = CHART.green,
+  color = CHART.blue,
   format,
   highlightLast = false,
 }: {
@@ -114,7 +117,7 @@ export function ColumnChart({
             const x = padL + i * band + (band - barW) / 2
             const y = padT + plotH - h
             const dim = hover !== null && hover !== i
-            const fill = highlightLast && i === data.length - 1 ? CHART.gold : color
+            const fill = highlightLast && i === data.length - 1 ? CHART.deep : color
             return (
               <g key={d.label}>
                 <rect
@@ -155,7 +158,7 @@ export function ColumnChart({
 
 export function HBarChart({
   data,
-  color = CHART.green,
+  color = CHART.blue,
   format,
 }: {
   data: { label: string; value: number }[]
@@ -171,7 +174,7 @@ export function HBarChart({
             <span className="text-xs font-medium text-ink-soft">{d.label}</span>
             <span className="text-xs font-semibold text-ink tabular">{format(d.value)}</span>
           </div>
-          <div className="h-3 rounded-full bg-cream-100 overflow-hidden shadow-pressed">
+          <div className="h-3 rounded-full bg-ice-100 overflow-hidden shadow-pressed">
             <div
               className="h-full rounded-full transition-[width] duration-700 group-hover:brightness-110"
               style={{
@@ -296,7 +299,7 @@ function ChartTip({ x, w, children }: { x: number; w: number; children: React.Re
   const flip = x > w - 150
   return (
     <div
-      className="absolute top-1 pointer-events-none z-10 rounded-xl bg-white border border-cream-200 px-3 py-2 shadow-card-lift min-w-[120px] animate-fade-in"
+      className="absolute top-1 pointer-events-none z-10 rounded-xl bg-white border border-ice-200 px-3 py-2 shadow-card-lift min-w-[120px] animate-fade-in"
       style={flip ? { right: w - x + 10 } : { left: x + 10 }}
     >
       {children}
