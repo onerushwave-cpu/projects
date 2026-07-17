@@ -10,6 +10,7 @@ import Invoices from './pages/Invoices'
 import Inventory from './pages/Inventory'
 import Messages from './pages/Messages'
 import Analytics from './pages/Analytics'
+import Subscription from './pages/Subscription'
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/inventory" element={<Inventory />} />
         <Route path="/messages" element={<Messages />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/subscription" element={<Subscription />} />
       </Routes>
     </Layout>
   )

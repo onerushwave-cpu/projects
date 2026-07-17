@@ -2,7 +2,7 @@ import { ReactNode, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Wrench, ClipboardCheck, CalendarDays, Users, Car,
-  ReceiptText, Boxes, MessageSquare, ChartNoAxesColumn, ChevronLeft, Bell, Menu,
+  ReceiptText, Boxes, MessageSquare, ChartNoAxesColumn, ChevronLeft, Bell, Menu, Crown,
 } from 'lucide-react'
 import { threads } from '../data/mock'
 
@@ -17,6 +17,7 @@ const NAV = [
   { to: '/inventory', label: 'Inventory', icon: Boxes },
   { to: '/messages', label: 'Messages', icon: MessageSquare },
   { to: '/analytics', label: 'Analytics', icon: ChartNoAxesColumn },
+  { to: '/subscription', label: 'Subscription', icon: Crown },
 ]
 
 const MOBILE_NAV = [NAV[0], NAV[1], NAV[3], NAV[6], NAV[8]]
