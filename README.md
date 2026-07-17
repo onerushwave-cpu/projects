@@ -1,2 +1,49 @@
-# projects
-where you discover and use my apps
+# IrieAuto — Shop Operating System 🇯🇲
+
+A premium, production-grade v1 of a complete mechanic shop operating system built
+for Jamaican auto repair businesses. Calm, simple, and welcoming: bright blue and
+white with a hint of silver, in a modern, subtle-3D interface.
+
+## Pages
+
+| Page | Highlights |
+|---|---|
+| **Dashboard** | JMD revenue hero, today's jobs, appointments, low-stock alerts, weekly revenue chart |
+| **Jobs** | Kanban board (Intake → Diagnosing → In Progress → Waiting on Parts → Ready) + list view |
+| **Digital Inspections** | 42-point checklist with pass/warn/fail 3D toggles, before/after photo upload zones, signature canvas |
+| **Appointments** | Interactive month calendar + list view |
+| **Customers** | CRM list with search, full profiles, lifetime spend, shop notes |
+| **Vehicles** | 3D-tilt vehicle cards, Jamaican licence plates, service-history timelines |
+| **Invoices & Estimates** | GCT-aware documents; Lynk, NCB Quisk, Bank Transfer, PayPal, and Cash |
+| **Parts Inventory** | Smart low-stock indicators with reorder actions |
+| **Messaging** | WhatsApp / SMS / in-app communication center with working composer |
+| **Analytics** | Revenue vs target, service-line mix, payment mix, technician performance |
+
+## Tech
+
+- **React 18 + TypeScript + Vite**
+- **Tailwind CSS** with a custom 3D design system (soft extruded cards, micro-bevels,
+  light sheen, frosted panels); green/amber/red are reserved for status meaning
+  (pass / warn / fail, paid / overdue)
+- **Custom SVG charts** — palette validated for color-vision-deficiency safety and
+  contrast (blue `#2E77D0`, gold `#C08A10`, green `#1E7A4A`, violet `#8A5BC8`)
+- **Sora** headings / **Inter** UI text
+- Fully responsive: collapsible sidebar on desktop, 3D pressed bottom nav on mobile
+- Realistic Jamaican mock data: plates, JMD formatting, GCT (15%), local suppliers
+  and payment rails
+
+## Run
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # type-check + production build
+npm run preview  # serve the production build
+```
+
+## Next step
+
+Integrate Lovable Cloud (or Supabase) for authentication, persistent data,
+photo uploads, and live payments. All data currently lives in
+`src/data/mock.ts` behind typed interfaces, so swapping in a real backend is a
+matter of replacing that module with API calls.
