@@ -96,12 +96,17 @@ export default function Invoices() {
               className="px-6 py-5 text-cream-50 flex flex-wrap items-start justify-between gap-3"
               style={{ background: 'linear-gradient(120deg, #0E4E31, #072B1E)' }}
             >
-              <div>
-                <p className="font-display font-bold text-lg">
-                  Irie<span className="text-gold-400">Auto</span> · {sel.kind === 'estimate' ? 'Estimate' : 'Invoice'}
-                </p>
-                <p className="text-xs text-forest-200/80 mt-1">{shop.name} · {shop.address}</p>
-                <p className="text-xs text-forest-200/80">{shop.phone} · TRN {shop.trn}</p>
+              <div className="flex items-center gap-3">
+                <span className="w-12 h-12 rounded-xl bg-cream-50 p-1 grid place-items-center shrink-0">
+                  <img src="logo.svg" alt="IrieAuto logo" className="w-full h-full object-contain" draggable={false} />
+                </span>
+                <div>
+                  <p className="font-display font-bold text-lg">
+                    Irie<span className="text-gold-400">Auto</span> · {sel.kind === 'estimate' ? 'Estimate' : 'Invoice'}
+                  </p>
+                  <p className="text-xs text-forest-200/80 mt-1">{shop.name} · {shop.address}</p>
+                  <p className="text-xs text-forest-200/80">{shop.phone} · TRN {shop.trn}</p>
+                </div>
               </div>
               <div className="text-right">
                 <p className="font-display font-bold text-xl tabular">{sel.number}</p>

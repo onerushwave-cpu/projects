@@ -25,23 +25,17 @@ function Logo({ compact }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5 select-none">
       <div
-        className="w-9 h-9 rounded-xl grid place-items-center shrink-0 gold-sheen"
-        style={{
-          background: 'linear-gradient(145deg, #14603C, #072B1E)',
-          boxShadow: 'inset 0 1px 0 rgba(115,176,148,0.5), inset 0 -2px 3px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.3)',
-        }}
+        className="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-cream-50 p-0.5"
+        style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 6px rgba(0,0,0,0.35)' }}
       >
-        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden>
-          <path d="M8 20.5l2.2-5.4c.4-1 1.4-1.6 2.4-1.6h6.8c1 0 2 .6 2.4 1.6L24 20.5" stroke="#D4AF37" strokeWidth="2" strokeLinecap="round" />
-          <rect x="7" y="19.5" width="18" height="4.5" rx="2.25" fill="#D4AF37" />
-        </svg>
+        <img src="logo.svg" alt="IrieAuto logo" className="w-full h-full object-contain" draggable={false} />
       </div>
       {!compact && (
         <div className="leading-none">
           <p className="font-display font-bold text-[17px] text-cream-50 tracking-tight">
             Irie<span className="text-gold-400">Auto</span>
           </p>
-          <p className="text-[10px] text-forest-200/70 mt-1 font-medium tracking-wide">SHOP OS</p>
+          <p className="text-[10px] text-forest-200/70 mt-1 font-medium tracking-wide">DRIVE YOUR IRIE</p>
         </div>
       )}
     </div>
@@ -135,15 +129,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-30 panel-frost border-b border-cream-200/80">
           <div className="flex items-center justify-between h-[60px] px-4 md:px-7">
             <div className="flex items-center gap-3 lg:hidden">
-              <div
-                className="w-8 h-8 rounded-lg grid place-items-center"
-                style={{ background: 'linear-gradient(145deg, #14603C, #072B1E)' }}
-              >
-                <svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden>
-                  <path d="M8 20.5l2.2-5.4c.4-1 1.4-1.6 2.4-1.6h6.8c1 0 2 .6 2.4 1.6L24 20.5" stroke="#D4AF37" strokeWidth="2.4" strokeLinecap="round" />
-                  <rect x="7" y="19.5" width="18" height="4.5" rx="2.25" fill="#D4AF37" />
-                </svg>
-              </div>
+              <img src="logo.svg" alt="IrieAuto logo" className="w-9 h-9 object-contain" draggable={false} />
               <span className="font-display font-bold text-ink">
                 {PAGE_TITLES[pathname] ?? 'IrieAuto'}
               </span>

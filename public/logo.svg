@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 540" role="img" aria-label="IrieAuto — Drive Your Irie">
+  <defs>
+    <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9B233"/>
+      <stop offset="1" stop-color="#EF8A00"/>
+    </linearGradient>
+    <linearGradient id="irieG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FD14F"/>
+      <stop offset="0.45" stop-color="#3DA935"/>
+      <stop offset="1" stop-color="#1C7A2E"/>
+    </linearGradient>
+    <linearGradient id="autoG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#E8E8E8"/>
+      <stop offset="1" stop-color="#B9BDC2"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A3A3A"/>
+      <stop offset="0.5" stop-color="#111111"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <clipPath id="badge">
+      <circle cx="256" cy="232" r="182"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer badge ring -->
+  <circle cx="256" cy="232" r="206" fill="#111111"/>
+  <circle cx="256" cy="232" r="192" fill="#FFFFFF"/>
+
+  <g clip-path="url(#badge)">
+    <!-- Flag arc segments: green / yellow / black over the top -->
+    <g stroke="#FFFFFF" stroke-width="7">
+      <path d="M74 232 A182 182 0 0 1 130 100 L256 232 Z" fill="#2E9E4F"/>
+      <path d="M130 100 A182 182 0 0 1 226 52 L256 232 Z" fill="#5DBB46"/>
+      <path d="M226 52 A182 182 0 0 1 322 66 L256 232 Z" fill="#F7C400"/>
+      <path d="M322 66 A182 182 0 0 1 398 124 L256 232 Z" fill="#F7C400"/>
+      <path d="M398 124 A182 182 0 0 1 436 210 L256 232 Z" fill="#2B2B2B"/>
+      <path d="M436 210 A182 182 0 0 1 438 232 L256 232 Z" fill="#2B2B2B"/>
+    </g>
+    <!-- Sun -->
+    <circle cx="248" cy="238" r="132" fill="url(#sunG)"/>
+
+    <!-- Palm tree -->
+    <g fill="#111111" transform="translate(-58,10)">
+      <path d="M206 260 c-6 -52 -2 -92 10 -122 l14 4 c-12 34 -14 72 -8 118 Z"/>
+      <path d="M224 146 c-30 -26 -62 -34 -92 -26 c26 4 50 14 74 36 Z"/>
+      <path d="M222 142 c-38 -12 -72 -6 -96 14 c26 -8 54 -8 84 2 Z"/>
+      <path d="M226 140 c-16 -36 -44 -56 -78 -60 c24 12 42 30 54 58 Z"/>
+      <path d="M232 138 c0 -38 -16 -68 -44 -86 c14 22 22 48 22 82 Z"/>
+      <path d="M236 140 c16 -34 44 -52 80 -54 c-26 12 -46 30 -58 56 Z"/>
+      <path d="M238 146 c30 -22 62 -26 92 -12 c-28 -2 -54 4 -78 22 Z"/>
+      <circle cx="228" cy="148" r="7"/>
+      <circle cx="240" cy="154" r="7"/>
+      <circle cx="222" cy="160" r="7"/>
+    </g>
+
+    <!-- Car: sleek coupe silhouette -->
+    <g>
+      <!-- roof swoosh highlight behind -->
+      <path d="M150 320 C 230 236 330 218 470 258 L470 276 C 350 244 250 258 170 326 Z" fill="#111111"/>
+      <path d="M162 318 C 238 248 330 232 452 264 L448 274 C 340 250 250 264 176 324 Z" fill="#FFFFFF"/>
+      <!-- body -->
+      <path d="M52 356
+               C 60 336 84 320 120 312
+               C 170 270 232 248 300 250
+               C 356 252 402 268 436 296
+               C 456 300 472 310 478 324
+               L 480 348
+               C 480 356 474 362 466 362
+               L 78 368
+               C 62 368 52 364 52 356 Z" fill="url(#carBody)"/>
+      <!-- windshield / glass -->
+      <path d="M150 310 C 190 276 240 260 296 262 C 330 264 358 272 380 286 L 356 296 C 300 278 230 282 172 312 Z" fill="#FFFFFF"/>
+      <path d="M300 264 C 330 266 356 274 376 286 L 358 292 C 330 278 306 272 288 270 Z" fill="#9AA0A6"/>
+      <!-- hood highlight -->
+      <path d="M70 340 C 90 326 120 318 150 316 L 142 328 C 116 330 92 336 74 346 Z" fill="#FFFFFF" opacity="0.85"/>
+      <!-- grille -->
+      <path d="M58 344 C 70 338 88 334 104 334 L 100 352 C 84 352 68 350 58 352 Z" fill="#2B2B2B"/>
+      <!-- headlight -->
+      <path d="M112 330 L 152 324 L 148 334 L 112 338 Z" fill="#EDEDED"/>
+      <!-- rocker highlight -->
+      <path d="M120 360 L 420 354 L 418 360 L 122 364 Z" fill="#FFFFFF" opacity="0.5"/>
+      <!-- rear wheel -->
+      <g>
+        <circle cx="384" cy="352" r="44" fill="#0B0B0B"/>
+        <circle cx="384" cy="352" r="28" fill="#D9DCE0"/>
+        <circle cx="384" cy="352" r="26" fill="#15181B"/>
+        <g fill="#CFD3D8">
+          <path d="M384 330 l5 16 -10 0 Z"/>
+          <path d="M384 374 l5 -16 -10 0 Z"/>
+          <path d="M362 352 l16 -5 0 10 Z"/>
+          <path d="M406 352 l-16 -5 0 10 Z"/>
+          <path d="M369 337 l13 10 -7 7 Z"/>
+          <path d="M399 367 l-13 -10 7 -7 Z"/>
+          <path d="M369 367 l7 -7 6 10 Z"/>
+          <path d="M399 337 l-7 7 -6 -10 Z"/>
+        </g>
+        <circle cx="384" cy="352" r="6" fill="#F7C400"/>
+      </g>
+      <!-- front wheel -->
+      <g>
+        <circle cx="148" cy="358" r="36" fill="#0B0B0B"/>
+        <circle cx="148" cy="358" r="22" fill="#D9DCE0"/>
+        <circle cx="148" cy="358" r="20" fill="#15181B"/>
+        <g fill="#CFD3D8">
+          <path d="M148 342 l4 12 -8 0 Z"/>
+          <path d="M148 374 l4 -12 -8 0 Z"/>
+          <path d="M132 358 l12 -4 0 8 Z"/>
+          <path d="M164 358 l-12 -4 0 8 Z"/>
+        </g>
+        <circle cx="148" cy="358" r="5" fill="#F7C400"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- re-draw thin ring over clipped art -->
+  <circle cx="256" cy="232" r="192" fill="none" stroke="#111111" stroke-width="10"/>
+
+  <!-- Wordmark plate -->
+  <g transform="translate(0,6)">
+    <path d="M30 366 L 482 356 L 470 462 L 42 472 Z" fill="#111111"/>
+    <path d="M38 372 L 474 362 L 464 456 L 48 464 Z" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.9"/>
+    <!-- leaf on the i -->
+    <path d="M138 372 c 14 -12 30 -14 44 -6 c -10 10 -26 14 -44 6 Z" fill="#3DA935"/>
+    <text x="150" y="446" font-family="Sora, Arial Black, sans-serif" font-size="86" font-weight="800" font-style="italic"
+          fill="url(#irieG)" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" letter-spacing="-2">Irie</text>
+    <text x="288" y="446" font-family="Sora, Arial Black, sans-serif" font-size="86" font-weight="800" font-style="italic"
+          fill="url(#autoG)" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" letter-spacing="-2" text-anchor="start">Auto</text>
+  </g>
+
+  <!-- Tagline band -->
+  <g transform="translate(0,6)">
+    <rect x="96" y="484" width="320" height="34" rx="17" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+    <rect x="112" y="496" width="26" height="4" fill="#2E9E4F"/>
+    <rect x="112" y="503" width="26" height="4" fill="#F7C400"/>
+    <rect x="374" y="496" width="26" height="4" fill="#F7C400"/>
+    <rect x="374" y="503" width="26" height="4" fill="#2E9E4F"/>
+    <text x="256" y="508" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="4"
+          fill="#111111" text-anchor="middle">DRIVE YOUR IRIE</text>
+  </g>
+</svg>
