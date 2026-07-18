@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
 import { Plus, Gauge, ShieldCheck, Fuel, Cog } from 'lucide-react'
-import { Card, PageHeader, Plate, Chip, SearchBox } from '../components/ui'
+import { Card, PageHeader, Plate, Chip, SearchBox, EmptyState } from '../components/ui'
+import { AddVehicleModal } from '../components/forms'
 import { jmd, shortDate } from '../lib/format'
-import { vehicles, customerById, Vehicle } from '../data/mock'
+import { Vehicle } from '../data/mock'
+import { useStore } from '../lib/store'
 
 /** Card with a subtle pointer-tracked 3D tilt. */
-function TiltCard({ v, active, onClick }: { v: Vehicle; active: boolean; onClick: () => void }) {
+function TiltCard({ v, ownerName, active, onClick }: { v: Vehicle; ownerName: string; active: boolean; onClick: () => void }) {
   const ref = useRef<HTMLButtonElement>(null)
   const [style, setStyle] = useState<React.CSSProperties>({})
 
@@ -57,7 +59,7 @@ function TiltCard({ v, active, onClick }: { v: Vehicle; active: boolean; onClick
             {v.make} {v.model}
           </p>
           <p className="text-xs text-ink-mute mt-0.5">
-            {v.year} · {v.color} · {customerById(v.customerId).name}
+            {v.year} · {v.color} · {ownerName}
           </p>
           <div className="flex items-center justify-between mt-3 pt-3 border-t border-ice-200 text-[11px] text-ink-soft">
             <span className="inline-flex items-center gap-1"><Gauge size={12} className="text-ink-faint" aria-hidden />{(v.mileageKm / 1000).toFixed(0)}K km</span>
@@ -70,22 +72,46 @@ function TiltCard({ v, active, onClick }: { v: Vehicle; active: boolean; onClick
 }
 
 export default function Vehicles() {
+  const { data, customerById } = useStore()
   const [q, setQ] = useState('')
-  const [selId, setSelId] = useState(vehicles[0].id)
+  const [selId, setSelId] = useState<string | null>(data.vehicles[0]?.id ?? null)
+  const [showAdd, setShowAdd] = useState(false)
+  const vehicles = data.vehicles
   const t = q.trim().toLowerCase()
   const filtered = t
     ? vehicles.filter((v) => `${v.make} ${v.model} ${v.plate}`.toLowerCase().includes(t))
     : vehicles
-  const sel = vehicles.find((v) => v.id === selId)!
-  const owner = customerById(sel.customerId)
-  const totalSpent = sel.history.reduce((s, h) => s + h.cost, 0)
+  const sel = vehicles.find((v) => v.id === selId) ?? vehicles[0] ?? null
+  const owner = sel ? customerById(sel.customerId) : undefined
+  const totalSpent = sel ? sel.history.reduce((s, h) => s + h.cost, 0) : 0
+
+  if (vehicles.length === 0) {
+    return (
+      <div>
+        <PageHeader
+          title="Vehicles"
+          subtitle="Every vehicle you service, with its full history"
+          actions={<button className="btn-primary sheen" onClick={() => setShowAdd(true)}><Plus size={15} aria-hidden /> Add vehicle</button>}
+        />
+        <Card className="animate-slide-up">
+          <EmptyState title="No vehicles yet" body="Add a customer's vehicle — its service history builds up automatically as you complete jobs." />
+          <div className="text-center pb-10 -mt-6">
+            <button className="btn-primary sheen" onClick={() => setShowAdd(true)}>
+              <Plus size={14} aria-hidden /> Add your first vehicle
+            </button>
+          </div>
+        </Card>
+        {showAdd && <AddVehicleModal onClose={() => setShowAdd(false)} />}
+      </div>
+    )
+  }
 
   return (
     <div>
       <PageHeader
         title="Vehicles"
-        subtitle={`${vehicles.length} vehicles on file`}
-        actions={<button className="btn-primary sheen"><Plus size={15} aria-hidden /> Add vehicle</button>}
+        subtitle={`${vehicles.length} vehicle${vehicles.length === 1 ? '' : 's'} on file`}
+        actions={<button className="btn-primary sheen" onClick={() => setShowAdd(true)}><Plus size={15} aria-hidden /> Add vehicle</button>}
       />
 
       <div className="mb-5 max-w-sm animate-slide-up">
@@ -95,18 +121,25 @@ export default function Vehicles() {
       <div className="grid lg:grid-cols-3 gap-5 items-start">
         <div className="lg:col-span-2 grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map((v) => (
-            <TiltCard key={v.id} v={v} active={v.id === selId} onClick={() => setSelId(v.id)} />
+            <TiltCard
+              key={v.id}
+              v={v}
+              ownerName={customerById(v.customerId)?.name ?? '—'}
+              active={v.id === sel?.id}
+              onClick={() => setSelId(v.id)}
+            />
           ))}
         </div>
 
         {/* Detail */}
+        {sel && (
         <Card className="p-5 animate-slide-up lg:sticky lg:top-24">
           <div className="flex items-center justify-between">
             <h2 className="font-display font-bold text-lg text-ink">{sel.year} {sel.make} {sel.model}</h2>
             <Plate plate={sel.plate} size="sm" />
           </div>
           <p className="text-xs text-ink-mute mt-1">
-            Owner: <span className="font-medium text-ink-soft">{owner.name}</span> · {owner.phone}
+            Owner: <span className="font-medium text-ink-soft">{owner?.name ?? '—'}</span>{owner?.phone ? ` · ${owner.phone}` : ''}
           </p>
 
           <div className="grid grid-cols-2 gap-2.5 mt-4">
@@ -129,6 +162,9 @@ export default function Vehicles() {
             <h3 className="font-semibold text-ink text-sm">Service history</h3>
             <Chip tone="green">{jmd(totalSpent, { compact: true })} total</Chip>
           </div>
+          {sel.history.length === 0 && (
+            <p className="text-xs text-ink-mute">No service history yet — completed jobs will appear here.</p>
+          )}
           <ol className="relative border-l-2 border-ice-300 ml-1.5 space-y-4 pt-1">
             {sel.history.map((h) => (
               <li key={h.date} className="pl-4 relative">
@@ -146,7 +182,10 @@ export default function Vehicles() {
             ))}
           </ol>
         </Card>
+        )}
       </div>
+
+      {showAdd && <AddVehicleModal onClose={() => setShowAdd(false)} />}
     </div>
   )
 }

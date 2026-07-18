@@ -1,12 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Plus, PackagePlus, TriangleAlert } from 'lucide-react'
-import { Card, PageHeader, Chip, SearchBox, Meter, SegmentedControl } from '../components/ui'
+import { Card, PageHeader, Chip, SearchBox, Meter, SegmentedControl, EmptyState } from '../components/ui'
+import { AddPartModal } from '../components/forms'
 import { jmd } from '../lib/format'
-import { parts } from '../data/mock'
+import { useStore } from '../lib/store'
 
 export default function Inventory() {
+  const { data, restockPart } = useStore()
+  const parts = data.parts
   const [q, setQ] = useState('')
   const [show, setShow] = useState<'all' | 'low'>('all')
+  const [showAdd, setShowAdd] = useState(false)
 
   const filtered = useMemo(() => {
     const t = q.trim().toLowerCase()
@@ -25,7 +29,7 @@ export default function Inventory() {
       <PageHeader
         title="Parts Inventory"
         subtitle={`${parts.length} SKUs · ${jmd(stockValue, { compact: true })} at cost · ${lowCount} below reorder point`}
-        actions={<button className="btn-primary sheen"><Plus size={15} aria-hidden /> Add part</button>}
+        actions={<button className="btn-primary sheen" onClick={() => setShowAdd(true)}><Plus size={15} aria-hidden /> Add part</button>}
       />
 
       <div className="flex flex-wrap items-center gap-3 mb-5 animate-slide-up">
@@ -91,7 +95,11 @@ export default function Inventory() {
                     <td className="table-cell text-right tabular text-ink-soft">{jmd(p.costPrice)}</td>
                     <td className="table-cell text-right tabular font-medium text-ink">{jmd(p.sellPrice)}</td>
                     <td className="table-cell text-right">
-                      <button className={`${low ? 'btn-primary' : 'btn-ghost'} !px-3 !py-1.5 !text-xs`}>
+                      <button
+                        className={`${low ? 'btn-primary' : 'btn-ghost'} !px-3 !py-1.5 !text-xs`}
+                        onClick={() => restockPart(p.id, Math.max(p.reorderAt * 2 - p.stock, 1))}
+                        title="Restock to twice the reorder point"
+                      >
                         <PackagePlus size={13} aria-hidden /> Reorder
                       </button>
                     </td>
@@ -101,10 +109,15 @@ export default function Inventory() {
             </tbody>
           </table>
         </div>
-        {filtered.length === 0 && (
+        {filtered.length === 0 && parts.length > 0 && (
           <div className="py-12 text-center text-sm text-ink-mute">No parts match your search.</div>
         )}
+        {parts.length === 0 && (
+          <EmptyState title="No parts yet" body="Add the parts you stock — low-stock alerts kick in automatically at your reorder point." />
+        )}
       </Card>
+
+      {showAdd && <AddPartModal onClose={() => setShowAdd(false)} />}
     </div>
   )
 }

@@ -1,0 +1,8 @@
+services:
+  irieauto:
+    build: .
+    image: irieauto:latest
+    container_name: irieauto
+    ports:
+      - "8080:80"
+    restart: unless-stopped
