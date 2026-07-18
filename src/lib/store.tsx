@@ -6,12 +6,15 @@ import {
   appointments as seedAppointments, invoices as seedInvoices, parts as seedParts,
   threads as seedThreads, inspection as seedInspection, invoiceTotal,
 } from '../data/mock'
+import { Plan } from './rbac'
 import { useAuth } from './auth'
 import { TODAY } from './format'
 
 export interface ShopData {
   /** True when this workspace was seeded with the demo shop's data. */
   seeded: boolean
+  /** Subscription tier controlling feature access. */
+  plan: Plan
   customers: Customer[]
   vehicles: Vehicle[]
   jobs: Job[]
@@ -25,6 +28,7 @@ export interface ShopData {
 function emptyData(): ShopData {
   return {
     seeded: false,
+    plan: 'free',
     customers: [], vehicles: [], jobs: [], appointments: [],
     invoices: [], parts: [], threads: [], inspections: [],
   }
@@ -33,6 +37,7 @@ function emptyData(): ShopData {
 function demoData(): ShopData {
   return {
     seeded: true,
+    plan: 'pro',
     customers: seedCustomers, vehicles: seedVehicles, jobs: seedJobs,
     appointments: seedAppointments, invoices: seedInvoices, parts: seedParts,
     threads: seedThreads, inspections: [seedInspection],
@@ -71,6 +76,7 @@ interface StoreValue {
   customerById: (id: string) => Customer | undefined
   vehicleById: (id: string) => Vehicle | undefined
 
+  setPlan: (plan: Plan) => void
   addCustomer: (c: Omit<Customer, 'id' | 'vehicleIds' | 'lifetimeSpend' | 'visits' | 'since' | 'lastVisit' | 'tags'>) => Customer
   addVehicle: (v: Omit<Vehicle, 'id' | 'history' | 'hue'>) => Vehicle
   addJob: (j: Omit<Job, 'id' | 'createdAt' | 'bay'>) => Job
@@ -100,7 +106,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(storageKey)
       if (raw) {
-        setData(JSON.parse(raw) as ShopData)
+        const parsed = JSON.parse(raw) as ShopData
+        setData({ ...parsed, plan: parsed.plan ?? (parsed.seeded ? 'pro' : 'free') })
         return
       }
     } catch {
@@ -134,6 +141,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
       data,
       customerById,
       vehicleById,
+
+      setPlan(plan) {
+        update((d) => ({ ...d, plan }))
+      },
 
       addCustomer(c) {
         const customer: Customer = {

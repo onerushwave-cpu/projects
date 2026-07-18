@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
 import { DataProvider } from './lib/store'
+import { RequirePlan } from './components/RequirePlan'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
@@ -31,14 +32,14 @@ function AppShell() {
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/jobs" element={<Jobs />} />
-        <Route path="/inspections" element={<Inspections />} />
+        <Route path="/inspections" element={<RequirePlan min="pro" feature="Digital Inspections"><Inspections /></RequirePlan>} />
         <Route path="/appointments" element={<Appointments />} />
         <Route path="/customers" element={<Customers />} />
         <Route path="/vehicles" element={<Vehicles />} />
         <Route path="/invoices" element={<Invoices />} />
         <Route path="/inventory" element={<Inventory />} />
-        <Route path="/messages" element={<Messages />} />
-        <Route path="/analytics" element={<Analytics />} />
+        <Route path="/messages" element={<RequirePlan min="pro" feature="Messaging"><Messages /></RequirePlan>} />
+        <Route path="/analytics" element={<RequirePlan min="pro" feature="Analytics"><Analytics /></RequirePlan>} />
         <Route path="/subscription" element={<Subscription />} />
       </Routes>
     </Layout>

@@ -5,6 +5,8 @@ import {
 } from 'lucide-react'
 import { Card, PageHeader, Chip, SegmentedControl } from '../components/ui'
 import { jmd } from '../lib/format'
+import { useStore } from '../lib/store'
+import { Plan as TierPlan, PLAN_LABEL } from '../lib/rbac'
 
 type Cycle = 'monthly' | 'yearly'
 
@@ -94,7 +96,8 @@ const EXCLUSIVE_SPOTLIGHT = [
   },
 ]
 
-const CURRENT_PLAN = 'pro'
+const CARD_TO_PLAN: Record<string, TierPlan> = { starter: 'free', pro: 'pro', elite: 'elite' }
+const PLAN_TO_CARD: Record<TierPlan, string> = { free: 'starter', pro: 'pro', elite: 'elite' }
 
 function price(plan: Plan, cycle: Cycle): { amount: string; per: string; note?: string } {
   if (plan.monthly === 0) return { amount: 'Free', per: 'forever' }
@@ -103,7 +106,9 @@ function price(plan: Plan, cycle: Cycle): { amount: string; per: string; note?: 
 }
 
 export default function Subscription() {
+  const { data, setPlan } = useStore()
   const [cycle, setCycle] = useState<Cycle>('monthly')
+  const currentCard = PLAN_TO_CARD[data.plan]
 
   return (
     <div>
@@ -136,11 +141,11 @@ export default function Subscription() {
           </span>
           <div className="flex-1 min-w-[220px]">
             <p className="text-sm font-semibold text-ink flex items-center gap-2 whitespace-nowrap">
-              You're on IrieAuto Pro <Chip tone="blue">active</Chip>
+              You're on IrieAuto {PLAN_LABEL[data.plan]} <Chip tone="blue">active</Chip>
             </p>
             <p className="text-xs text-ink-mute mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="inline-flex items-center gap-1"><CalendarClock size={12} aria-hidden /> Renews Aug 16, 2026</span>
-              <span className="inline-flex items-center gap-1"><Smartphone size={12} aria-hidden /> Paid via Lynk · {jmd(4900)}/month</span>
+              <span className="inline-flex items-center gap-1"><Smartphone size={12} aria-hidden /> {data.plan === 'free' ? 'Free plan — no billing' : `Paid via Lynk · ${jmd(data.plan === 'elite' ? 9800 : 4900)}/month`}</span>
               <span className="inline-flex items-center gap-1"><Users size={12} aria-hidden /> 3 of 5 team seats used</span>
             </p>
           </div>
@@ -152,8 +157,8 @@ export default function Subscription() {
       <div className="grid md:grid-cols-3 gap-5 items-stretch mb-8">
         {PLANS.map((plan, i) => {
           const p = price(plan, cycle)
-          const isCurrent = plan.id === CURRENT_PLAN
-          const isUpgrade = PLANS.findIndex((x) => x.id === plan.id) > PLANS.findIndex((x) => x.id === CURRENT_PLAN)
+          const isCurrent = plan.id === currentCard
+          const isUpgrade = PLANS.findIndex((x) => x.id === plan.id) > PLANS.findIndex((x) => x.id === currentCard)
           return (
             <div key={plan.id} className="relative animate-slide-up" style={{ animationDelay: `${i * 70}ms` }}>
               {plan.featured && (
@@ -209,11 +214,13 @@ export default function Subscription() {
                       <Check size={14} aria-hidden /> Your plan
                     </button>
                   ) : isUpgrade ? (
-                    <button className="btn-primary sheen w-full">
+                    <button className="btn-primary sheen w-full" onClick={() => setPlan(CARD_TO_PLAN[plan.id])}>
                       <ArrowUpRight size={14} aria-hidden /> Upgrade to {plan.name}
                     </button>
                   ) : (
-                    <button className="btn-ghost w-full">Switch to {plan.name}</button>
+                    <button className="btn-ghost w-full" onClick={() => setPlan(CARD_TO_PLAN[plan.id])}>
+                      Switch to {plan.name}
+                    </button>
                   )}
                   {plan.monthly > 0 && (
                     <p className="text-[11px] text-ink-faint text-center mt-2">
@@ -269,8 +276,8 @@ export default function Subscription() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-3 mt-6">
-            <button className="btn-light sheen">
-              <Crown size={14} aria-hidden /> Try Elite free for 14 days
+            <button className="btn-light sheen" onClick={() => setPlan('elite')}>
+              <Crown size={14} aria-hidden /> {data.plan === 'elite' ? 'Elite is active ✓' : 'Try Elite free for 14 days'}
             </button>
             <span className="inline-flex items-center gap-1.5 text-xs text-azure-100/85">
               <Headset size={13} aria-hidden /> Questions? Call (876) 926-4410 — we set you up same day.

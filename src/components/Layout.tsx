@@ -2,9 +2,10 @@ import { ReactNode, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Wrench, ClipboardCheck, CalendarDays, Users, Car,
-  ReceiptText, Boxes, MessageSquare, ChartNoAxesColumn, ChevronLeft, Bell, Menu, Crown, LogOut,
+  ReceiptText, Boxes, MessageSquare, ChartNoAxesColumn, ChevronLeft, Bell, Menu, Crown, LogOut, Lock,
 } from 'lucide-react'
 import { useStore } from '../lib/store'
+import { hasAccess, PLAN_LABEL } from '../lib/rbac'
 import { useAuth } from '../lib/auth'
 import { initials } from '../lib/format'
 
@@ -77,25 +78,33 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
 
         <nav className={`flex-1 overflow-y-auto no-scrollbar py-2 space-y-1 ${collapsed ? 'px-3' : 'px-4'}`}>
-          {NAV.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              title={collapsed ? label : undefined}
-              className={({ isActive }) =>
-                `navitem ${isActive ? 'navitem-active' : ''} ${collapsed ? 'justify-center px-0' : ''}`
-              }
-            >
-              <Icon size={18} strokeWidth={2.1} className="shrink-0" />
-              {!collapsed && <span>{label}</span>}
-              {!collapsed && to === '/messages' && unread > 0 && (
-                <span className="ml-auto text-[10px] font-bold bg-azure-500 text-white rounded-full px-1.5 py-0.5 min-w-[18px] text-center shadow-sm">
-                  {unread}
-                </span>
-              )}
-            </NavLink>
-          ))}
+          {NAV.map(({ to, label, icon: Icon }) => {
+            const locked = !hasAccess(data.plan, to)
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                title={collapsed ? label : locked ? `${label} — upgrade to unlock` : undefined}
+                className={({ isActive }) =>
+                  `navitem ${isActive ? 'navitem-active' : ''} ${collapsed ? 'justify-center px-0' : ''} ${
+                    locked && !isActive ? 'opacity-60' : ''
+                  }`
+                }
+              >
+                <Icon size={18} strokeWidth={2.1} className="shrink-0" />
+                {!collapsed && <span>{label}</span>}
+                {!collapsed && locked && (
+                  <Lock size={12} className="ml-auto shrink-0 opacity-70" aria-label="Requires upgrade" />
+                )}
+                {!collapsed && !locked && to === '/messages' && unread > 0 && (
+                  <span className="ml-auto text-[10px] font-bold bg-azure-500 text-white rounded-full px-1.5 py-0.5 min-w-[18px] text-center shadow-sm">
+                    {unread}
+                  </span>
+                )}
+              </NavLink>
+            )
+          })}
         </nav>
 
         {collapsed ? (
@@ -109,7 +118,12 @@ export default function Layout({ children }: { children: ReactNode }) {
         ) : (
           <div className="px-4 pb-5">
             <div className="rounded-xl p-3.5 bg-ice-100 border border-ice-200">
-              <p className="text-xs font-semibold text-ink">Irie Auto Works</p>
+              <p className="text-xs font-semibold text-ink flex items-center justify-between">
+                Irie Auto Works
+                <span className="chip bg-azure-50 text-azure-700 border border-azure-100 !text-[10px]">
+                  {PLAN_LABEL[data.plan]}
+                </span>
+              </p>
               <p className="text-[11px] text-ink-mute mt-0.5">12 Molynes Road, Kgn 10</p>
               <div className="flex items-center gap-1.5 mt-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-forest-400 animate-pulse" aria-hidden />
@@ -196,31 +210,35 @@ export default function Layout({ children }: { children: ReactNode }) {
         aria-label="Primary"
       >
         <div className="grid grid-cols-5 px-2 py-1.5">
-          {MOBILE_NAV.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 py-1.5 rounded-xl transition-all duration-200 active:scale-90 ${
-                  isActive ? 'text-azure-700' : 'text-ink-faint'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <span
-                    className={`grid place-items-center w-10 h-7 rounded-lg transition-all duration-200 ${
-                      isActive ? 'bg-azure-50 shadow-pressed' : ''
-                    }`}
-                  >
-                    <Icon size={19} strokeWidth={isActive ? 2.4 : 2} />
-                  </span>
-                  <span className={`text-[10px] font-medium ${isActive ? 'font-semibold' : ''}`}>{label}</span>
-                </>
-              )}
-            </NavLink>
-          ))}
+          {MOBILE_NAV.map(({ to, label, icon: Icon }) => {
+            const locked = !hasAccess(data.plan, to)
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className={({ isActive }) =>
+                  `flex flex-col items-center gap-0.5 py-1.5 rounded-xl transition-all duration-200 active:scale-90 ${
+                    isActive ? 'text-azure-700' : 'text-ink-faint'
+                  } ${locked ? 'opacity-60' : ''}`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span
+                      className={`relative grid place-items-center w-10 h-7 rounded-lg transition-all duration-200 ${
+                        isActive ? 'bg-azure-50 shadow-pressed' : ''
+                      }`}
+                    >
+                      <Icon size={19} strokeWidth={isActive ? 2.4 : 2} />
+                      {locked && <Lock size={9} className="absolute -top-0.5 -right-0.5" aria-label="Requires upgrade" />}
+                    </span>
+                    <span className={`text-[10px] font-medium ${isActive ? 'font-semibold' : ''}`}>{label}</span>
+                  </>
+                )}
+              </NavLink>
+            )
+          })}
         </div>
       </nav>
     </div>
