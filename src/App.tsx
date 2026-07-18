@@ -1,5 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
+import { AuthProvider, useAuth } from './lib/auth'
 import Layout from './components/Layout'
+import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Jobs from './pages/Jobs'
 import Inspections from './pages/Inspections'
@@ -12,7 +14,9 @@ import Messages from './pages/Messages'
 import Analytics from './pages/Analytics'
 import Subscription from './pages/Subscription'
 
-export default function App() {
+function Gate() {
+  const { user } = useAuth()
+  if (!user) return <Login />
   return (
     <Layout>
       <Routes>
@@ -29,5 +33,13 @@ export default function App() {
         <Route path="/subscription" element={<Subscription />} />
       </Routes>
     </Layout>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <Gate />
+    </AuthProvider>
   )
 }

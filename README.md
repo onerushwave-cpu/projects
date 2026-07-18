@@ -41,6 +41,23 @@ npm run build    # type-check + production build
 npm run preview  # serve the production build
 ```
 
+## Google sign-in
+
+The app is gated behind a login screen with **Sign in with Google** (Google
+Identity Services) plus a demo account for trying it out without setup.
+
+1. In [Google Cloud Console → APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials),
+   create an **OAuth client ID** of type **Web application**.
+2. Add your URLs to **Authorized JavaScript origins**:
+   `http://localhost:5173` for dev, plus your production domain.
+3. Copy `.env.example` to `.env` and paste the client ID into
+   `VITE_GOOGLE_CLIENT_ID`. (On Vercel, add it under Project → Settings →
+   Environment Variables instead.)
+
+Until a client ID is configured, the login screen shows the demo entrance only.
+The Google ID token is currently decoded client-side for profile display; when
+a backend is added (Supabase/Lovable Cloud), verify the token server-side.
+
 ## Run with Docker
 
 Multi-stage build: Node 22 compiles the app, nginx serves the static output

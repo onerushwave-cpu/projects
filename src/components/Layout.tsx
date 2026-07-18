@@ -2,9 +2,11 @@ import { ReactNode, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Wrench, ClipboardCheck, CalendarDays, Users, Car,
-  ReceiptText, Boxes, MessageSquare, ChartNoAxesColumn, ChevronLeft, Bell, Menu, Crown,
+  ReceiptText, Boxes, MessageSquare, ChartNoAxesColumn, ChevronLeft, Bell, Menu, Crown, LogOut,
 } from 'lucide-react'
 import { threads } from '../data/mock'
+import { useAuth } from '../lib/auth'
+import { initials } from '../lib/format'
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -48,6 +50,7 @@ const PAGE_TITLES: Record<string, string> = Object.fromEntries(NAV.map((n) => [n
 export default function Layout({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false)
   const { pathname } = useLocation()
+  const { user, signOut } = useAuth()
   const unread = threads.reduce((s, t) => s + t.unread, 0)
 
   return (
@@ -144,19 +147,38 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-azure-400 border-2 border-white" aria-hidden />
               </button>
               <div className="flex items-center gap-2.5">
-                <div
-                  className="w-9 h-9 rounded-xl grid place-items-center font-display font-bold text-sm text-white sheen"
-                  style={{
-                    background: 'linear-gradient(145deg, #4E92E4, #1F5FB2)',
-                    boxShadow: 'inset 0 1px 0 rgba(216,233,252,0.6), inset 0 -2px 3px rgba(16,46,87,0.4), 0 2px 6px rgba(46,119,208,0.3)',
-                  }}
-                >
-                  MT
-                </div>
+                {user?.picture ? (
+                  <img
+                    src={user.picture}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    className="w-9 h-9 rounded-xl object-cover border border-ice-300 shadow-card"
+                  />
+                ) : (
+                  <div
+                    className="w-9 h-9 rounded-xl grid place-items-center font-display font-bold text-sm text-white sheen"
+                    style={{
+                      background: 'linear-gradient(145deg, #4E92E4, #1F5FB2)',
+                      boxShadow: 'inset 0 1px 0 rgba(216,233,252,0.6), inset 0 -2px 3px rgba(16,46,87,0.4), 0 2px 6px rgba(46,119,208,0.3)',
+                    }}
+                  >
+                    {initials(user?.name ?? 'IA')}
+                  </div>
+                )}
                 <div className="hidden md:block leading-tight">
-                  <p className="text-[13px] font-semibold text-ink">Maxine Thompson</p>
-                  <p className="text-[11px] text-ink-mute">Service Manager</p>
+                  <p className="text-[13px] font-semibold text-ink">{user?.name}</p>
+                  <p className="text-[11px] text-ink-mute">
+                    {user?.provider === 'google' ? user.email : 'Service Manager · demo'}
+                  </p>
                 </div>
+                <button
+                  onClick={signOut}
+                  className="w-9 h-9 rounded-xl bg-white border border-ice-300 shadow-card grid place-items-center text-ink-faint hover:text-status-fail card3d-press transition-colors"
+                  aria-label="Sign out"
+                  title="Sign out"
+                >
+                  <LogOut size={15} />
+                </button>
               </div>
             </div>
           </div>

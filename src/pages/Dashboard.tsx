@@ -7,6 +7,7 @@ import {
   jobs, appointments, parts, weekRevenue, carsPerWeek,
   customerById, vehicleById,
 } from '../data/mock'
+import { useAuth } from '../lib/auth'
 
 const STATUS_META: Record<string, { label: string; tone: 'green' | 'gold' | 'blue' | 'red' | 'gray' }> = {
   intake: { label: 'Intake', tone: 'gray' },
@@ -17,6 +18,8 @@ const STATUS_META: Record<string, { label: string; tone: 'green' | 'gold' | 'blu
 }
 
 export default function Dashboard() {
+  const { user } = useAuth()
+  const firstName = user?.name.split(' ')[0] ?? 'boss'
   const todayAppts = appointments.filter((a) => a.date === TODAY)
   const lowStock = parts.filter((p) => p.stock <= p.reorderAt)
   const activeJobs = jobs.filter((j) => j.status !== 'ready')
@@ -44,7 +47,7 @@ export default function Dashboard() {
         />
         <div className="relative p-6 md:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-end">
           <div>
-            <p className="text-[13px] font-medium text-azure-100/95">Good afternoon, Maxine 🇯🇲</p>
+            <p className="text-[13px] font-medium text-azure-100/95">Good afternoon, {firstName} 🇯🇲</p>
             <p className="text-sm text-azure-100/75 mt-0.5">Here's how the shop is running today.</p>
             <p className="font-display font-bold text-[44px] md:text-[52px] leading-none mt-4 tabular tracking-tight">
               {jmd(todayRevenue)}
