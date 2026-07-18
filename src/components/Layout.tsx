@@ -4,7 +4,7 @@ import {
   LayoutDashboard, Wrench, ClipboardCheck, CalendarDays, Users, Car,
   ReceiptText, Boxes, MessageSquare, ChartNoAxesColumn, ChevronLeft, Bell, Menu, Crown, LogOut,
 } from 'lucide-react'
-import { threads } from '../data/mock'
+import { useStore } from '../lib/store'
 import { useAuth } from '../lib/auth'
 import { initials } from '../lib/format'
 
@@ -51,7 +51,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false)
   const { pathname } = useLocation()
   const { user, signOut } = useAuth()
-  const unread = threads.reduce((s, t) => s + t.unread, 0)
+  const { data } = useStore()
+  const unread = data.threads.reduce((s, t) => s + t.unread, 0)
 
   return (
     <div className="min-h-screen flex">

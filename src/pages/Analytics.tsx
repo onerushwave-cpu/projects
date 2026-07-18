@@ -2,10 +2,49 @@ import { ArrowUpRight, ArrowDownRight } from 'lucide-react'
 import { Card, PageHeader, Meter } from '../components/ui'
 import { LineChart, ColumnChart, HBarChart, Sparkline, CHART } from '../components/charts'
 import { jmd } from '../lib/format'
-import { revenueByMonth, revenueByService, paymentMix, carsPerWeek, techUtilization } from '../data/mock'
+import { revenueByMonth, revenueByService, paymentMix, carsPerWeek, techUtilization, invoiceTotal } from '../data/mock'
+import { useStore, GCT_RATE } from '../lib/store'
+import { ChartNoAxesColumn } from 'lucide-react'
 
 export default function Analytics() {
+  const { data } = useStore()
   const ytd = revenueByMonth.reduce((s, m) => s + m.revenue, 0)
+
+  if (!data.seeded) {
+    const collected = data.invoices.reduce((s, i) => s + i.amountPaid, 0)
+    const billed = data.invoices
+      .filter((i) => i.kind === 'invoice')
+      .reduce((s, i) => s + Math.round(invoiceTotal(i) * (1 + GCT_RATE)), 0)
+    return (
+      <div>
+        <PageHeader title="Analytics" subtitle="Trends appear as your shop data builds up" />
+        <section className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
+          {[
+            { label: 'Collected (all time)', value: jmd(collected, { compact: true }) },
+            { label: 'Billed (all time)', value: jmd(billed, { compact: true }) },
+            { label: 'Open jobs', value: String(data.jobs.filter((j) => j.status !== 'ready').length) },
+            { label: 'Customers', value: String(data.customers.length) },
+          ].map((t) => (
+            <Card key={t.label} className="p-4 md:p-5 animate-slide-up">
+              <p className="text-xs font-medium text-ink-mute">{t.label}</p>
+              <p className="font-display font-bold text-[24px] md:text-[28px] text-ink mt-1 leading-none">{t.value}</p>
+            </Card>
+          ))}
+        </section>
+        <Card className="p-10 text-center animate-slide-up">
+          <div className="mx-auto w-12 h-12 rounded-2xl inset-well grid place-items-center text-azure-500 mb-3">
+            <ChartNoAxesColumn size={20} aria-hidden />
+          </div>
+          <p className="font-display font-semibold text-ink">Charts unlock with a little history</p>
+          <p className="text-sm text-ink-mute mt-1 max-w-md mx-auto">
+            Once you have a few weeks of jobs and paid invoices, revenue trends, service-line mix, and payment
+            breakdowns appear here automatically.
+          </p>
+        </Card>
+      </div>
+    )
+  }
+
   const avgTicket = 24350
   const retention = 68
 

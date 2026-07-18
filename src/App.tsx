@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
+import { DataProvider } from './lib/store'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
@@ -18,6 +19,14 @@ function Gate() {
   const { user } = useAuth()
   if (!user) return <Login />
   return (
+    <DataProvider key={user.email}>
+      <AppShell />
+    </DataProvider>
+  )
+}
+
+function AppShell() {
+  return (
     <Layout>
       <Routes>
         <Route path="/" element={<Dashboard />} />
@@ -35,6 +44,7 @@ function Gate() {
     </Layout>
   )
 }
+
 
 export default function App() {
   return (

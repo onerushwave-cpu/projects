@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Plus, ChevronLeft, ChevronRight, Clock3 } from 'lucide-react'
-import { Card, PageHeader, Chip, SegmentedControl, Avatar } from '../components/ui'
+import { Card, PageHeader, Chip, SegmentedControl, Avatar, EmptyState } from '../components/ui'
+import { BookAppointmentModal } from '../components/forms'
 import { fullDate, TODAY } from '../lib/format'
-import { appointments, customerById, vehicleById } from '../data/mock'
+import { useStore } from '../lib/store'
 
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
@@ -11,8 +12,11 @@ function iso(y: number, m: number, d: number) {
 }
 
 export default function Appointments() {
+  const { data, customerById, vehicleById } = useStore()
+  const appointments = data.appointments
   const [view, setView] = useState<'calendar' | 'list'>('calendar')
   const [selected, setSelected] = useState(TODAY)
+  const [booking, setBooking] = useState<string | null>(null)
 
   // July 2026: starts Wednesday (day 3), 31 days.
   const year = 2026
@@ -43,7 +47,7 @@ export default function Appointments() {
               value={view}
               onChange={setView}
             />
-            <button className="btn-primary sheen"><Plus size={15} aria-hidden /> Book</button>
+            <button className="btn-primary sheen" onClick={() => setBooking(selected)}><Plus size={15} aria-hidden /> Book</button>
           </>
         }
       />
@@ -127,14 +131,17 @@ export default function Appointments() {
                     </div>
                     <p className="text-sm font-medium text-ink mt-2">{a.service}</p>
                     <div className="flex items-center gap-2 mt-2">
-                      <Avatar name={c.name} size={24} />
-                      <p className="text-xs text-ink-mute">{c.name} · {v.plate} · {a.durationMin} min</p>
+                      {c && <Avatar name={c.name} size={24} />}
+                      <p className="text-xs text-ink-mute">{c?.name} · {v?.plate} · {a.durationMin} min</p>
                     </div>
                   </div>
                 )
               })}
               {dayAppts.length === 0 && (
-                <button className="w-full rounded-xl border-2 border-dashed border-ice-300 py-8 text-xs font-medium text-ink-faint hover:border-azure-400 hover:text-azure-600 hover:bg-azure-50/40 transition-all">
+                <button
+                  onClick={() => setBooking(selected)}
+                  className="w-full rounded-xl border-2 border-dashed border-ice-300 py-8 text-xs font-medium text-ink-faint hover:border-azure-400 hover:text-azure-600 hover:bg-azure-50/40 transition-all"
+                >
                   + Book this day
                 </button>
               )}
@@ -153,11 +160,11 @@ export default function Appointments() {
                     <p className="text-[11px] font-bold text-ink-mute uppercase">{fullDate(a.date).split(',')[0]}</p>
                     <p className="text-sm font-bold text-azure-700 tabular">{a.time}</p>
                   </div>
-                  <Avatar name={c.name} size={38} />
+                  {c && <Avatar name={c.name} size={38} />}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium text-ink truncate">{a.service}</p>
                     <p className="text-xs text-ink-mute mt-0.5 truncate">
-                      {c.name} · {v.year} {v.make} {v.model} ({v.plate})
+                      {c?.name}{v ? ` · ${v.year} ${v.make} ${v.model} (${v.plate})` : ''}
                     </p>
                   </div>
                   <span className="hidden sm:inline-flex items-center gap-1 text-xs text-ink-mute">
@@ -172,6 +179,8 @@ export default function Appointments() {
           </div>
         </Card>
       )}
+
+      {booking && <BookAppointmentModal date={booking} onClose={() => setBooking(null)} />}
     </div>
   )
 }
