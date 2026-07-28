@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Plus, Printer, Send, Landmark, Banknote, Smartphone, Globe, CreditCard, HandCoins, ReceiptText } from 'lucide-react'
 import { Card, PageHeader, Chip, SegmentedControl, Plate, EmptyState } from '../components/ui'
 import { NewInvoiceModal, RecordPaymentModal } from '../components/forms'
-import { jmd, shortDate } from '../lib/format'
+import { jmd, shortDate, waLink } from '../lib/format'
 import { useStore, GCT_RATE } from '../lib/store'
 import { shop, Invoice, PaymentMethod, invoiceTotal } from '../data/mock'
 
@@ -216,7 +216,13 @@ export default function Invoices() {
                     </button>
                   )}
                   {balance === 0 && <Chip tone="green">Paid in full ✓</Chip>}
-                  <button className="btn-ghost"><Send size={14} aria-hidden /> Send via WhatsApp</button>
+                  <a
+                    href={waLink(c?.phone, `${shop.name}: ${sel.kind === 'estimate' ? 'Estimate' : 'Invoice'} ${sel.number} for ${v ? `${v.year} ${v.make} ${v.model} (${v.plate})` : 'your vehicle'} — total ${jmd(total)}${balance > 0 ? `, balance ${jmd(balance)}` : ', paid in full. Thank you!'} Pay via Lynk, NCB Quisk, bank transfer, PayPal, or cash.`)}
+                    target="_blank" rel="noopener noreferrer"
+                    className="btn-ghost"
+                  >
+                    <Send size={14} aria-hidden /> Send via WhatsApp
+                  </a>
                   <button className="btn-ghost" onClick={() => window.print()}><Printer size={14} aria-hidden /> Print</button>
                 </div>
               </div>
