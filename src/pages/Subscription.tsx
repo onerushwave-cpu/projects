@@ -4,6 +4,7 @@ import {
   Bot, Globe, Building2, FileBadge, Headset, Users,
 } from 'lucide-react'
 import { Card, PageHeader, Chip, SegmentedControl } from '../components/ui'
+import { LightBeamButton } from '../components/LightBeamButton'
 import { jmd } from '../lib/format'
 import { useStore } from '../lib/store'
 import { Plan as TierPlan, PLAN_LABEL } from '../lib/rbac'
@@ -276,9 +277,9 @@ export default function Subscription() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-3 mt-6">
-            <button className="btn-light sheen" onClick={() => setPlan('elite')}>
+            <LightBeamButton onClick={() => setPlan('elite')}>
               <Crown size={14} aria-hidden /> {data.plan === 'elite' ? 'Elite is active ✓' : 'Try Elite free for 14 days'}
-            </button>
+            </LightBeamButton>
             <span className="inline-flex items-center gap-1.5 text-xs text-azure-100/85">
               <Headset size={13} aria-hidden /> Questions? Call (876) 926-4410 — we set you up same day.
             </span>
