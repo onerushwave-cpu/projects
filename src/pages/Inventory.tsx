@@ -19,7 +19,7 @@ export default function Inventory() {
       if (!t) return true
       return `${p.name} ${p.sku} ${p.category} ${p.supplier}`.toLowerCase().includes(t)
     })
-  }, [q, show])
+  }, [q, show, parts])
 
   const lowCount = parts.filter((p) => p.stock <= p.reorderAt).length
   const stockValue = parts.reduce((s, p) => s + p.stock * p.costPrice, 0)

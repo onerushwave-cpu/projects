@@ -3,6 +3,7 @@ import { SendHorizonal, Phone, Plus, MessageSquare } from 'lucide-react'
 import { Card, PageHeader, Chip, Avatar, EmptyState } from '../components/ui'
 import { NewThreadModal } from '../components/forms'
 import { useStore } from '../lib/store'
+import { telLink } from '../lib/format'
 
 const CHANNEL_TONE = { WhatsApp: 'green', SMS: 'blue', 'In-app': 'silver' } as const
 
@@ -100,9 +101,11 @@ export default function Messages() {
                 <p className="text-sm font-semibold text-ink">{c?.name}</p>
                 <p className="text-[11px] text-ink-mute">{c?.phone ? `${c.phone} · ` : ''}via {sel.channel}</p>
               </div>
-              <button className="btn-ghost !px-3 !py-2" aria-label={`Call ${c?.name ?? 'customer'}`}>
-                <Phone size={14} aria-hidden /> Call
-              </button>
+              {c?.phone ? (
+                <a href={telLink(c.phone)} className="btn-ghost !px-3 !py-2" aria-label={`Call ${c.name}`}>
+                  <Phone size={14} aria-hidden /> Call
+                </a>
+              ) : null}
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">

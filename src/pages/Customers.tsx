@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Plus, Phone, Mail, MapPin, ChevronRight, MessageSquare, CalendarPlus, UserPlus, Car } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { Card, PageHeader, Chip, Plate, Avatar, SearchBox, EmptyState } from '../components/ui'
-import { AddCustomerModal, AddVehicleModal, BookAppointmentModal } from '../components/forms'
+import { AddCustomerModal, AddVehicleModal, BookAppointmentModal, NewThreadModal } from '../components/forms'
 import { jmd, shortDate } from '../lib/format'
 import { useStore } from '../lib/store'
 
@@ -9,7 +10,8 @@ export default function Customers() {
   const { data, vehicleById } = useStore()
   const [q, setQ] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(data.customers[0]?.id ?? null)
-  const [modal, setModal] = useState<'add' | 'vehicle' | 'book' | null>(null)
+  const [modal, setModal] = useState<'add' | 'vehicle' | 'book' | 'message' | null>(null)
+  const navigate = useNavigate()
 
   const filtered = useMemo(() => {
     const t = q.trim().toLowerCase()
@@ -108,7 +110,7 @@ export default function Customers() {
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <button className="btn-ghost !px-3"><MessageSquare size={14} aria-hidden /> Message</button>
+                  <button className="btn-ghost !px-3" onClick={() => setModal('message')}><MessageSquare size={14} aria-hidden /> Message</button>
                   <button className="btn-primary !px-3" onClick={() => setModal('book')}><CalendarPlus size={14} aria-hidden /> Book</button>
                 </div>
               </div>
@@ -175,6 +177,9 @@ export default function Customers() {
       {modal === 'add' && <AddCustomerModal onClose={() => setModal(null)} onCreated={setSelectedId} />}
       {modal === 'vehicle' && sel && <AddVehicleModal onClose={() => setModal(null)} customerId={sel.id} />}
       {modal === 'book' && <BookAppointmentModal onClose={() => setModal(null)} />}
+      {modal === 'message' && sel && (
+        <NewThreadModal customerId={sel.id} onClose={() => setModal(null)} onCreated={() => navigate('/messages')} />
+      )}
     </div>
   )
 }

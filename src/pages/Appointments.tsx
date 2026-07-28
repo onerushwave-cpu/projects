@@ -17,16 +17,23 @@ export default function Appointments() {
   const [view, setView] = useState<'calendar' | 'list'>('calendar')
   const [selected, setSelected] = useState(TODAY)
   const [booking, setBooking] = useState<string | null>(null)
+  const [monthCursor, setMonthCursor] = useState({ year: 2026, month: 6 }) // July 2026
 
-  // July 2026: starts Wednesday (day 3), 31 days.
-  const year = 2026
-  const month = 6
+  const { year, month } = monthCursor
   const firstDow = new Date(year, month, 1).getDay()
-  const daysInMonth = 31
+  const daysInMonth = new Date(year, month + 1, 0).getDate()
+  const monthName = new Date(year, month, 1).toLocaleDateString('en-JM', { month: 'long', year: 'numeric' })
   const cells: (number | null)[] = [
     ...Array.from({ length: firstDow }, () => null),
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
   ]
+
+  function shiftMonth(delta: number) {
+    setMonthCursor(({ year, month }) => {
+      const d = new Date(year, month + delta, 1)
+      return { year: d.getFullYear(), month: d.getMonth() }
+    })
+  }
 
   const byDate = (date: string) => appointments.filter((a) => a.date === date).sort((a, b) => a.time.localeCompare(b.time))
   const dayAppts = byDate(selected)
@@ -56,12 +63,12 @@ export default function Appointments() {
         <div className="grid lg:grid-cols-3 gap-5 items-start">
           <Card className="lg:col-span-2 p-4 md:p-5 animate-slide-up">
             <div className="flex items-center justify-between mb-4 px-1">
-              <h2 className="font-display font-bold text-lg text-ink">July 2026</h2>
+              <h2 className="font-display font-bold text-lg text-ink">{monthName}</h2>
               <div className="flex gap-1.5">
-                <button className="w-8 h-8 rounded-lg btn-ghost !p-0 grid place-items-center" aria-label="Previous month" disabled>
+                <button onClick={() => shiftMonth(-1)} className="w-8 h-8 rounded-lg btn-ghost !p-0 grid place-items-center" aria-label="Previous month">
                   <ChevronLeft size={15} />
                 </button>
-                <button className="w-8 h-8 rounded-lg btn-ghost !p-0 grid place-items-center" aria-label="Next month" disabled>
+                <button onClick={() => shiftMonth(1)} className="w-8 h-8 rounded-lg btn-ghost !p-0 grid place-items-center" aria-label="Next month">
                   <ChevronRight size={15} />
                 </button>
               </div>

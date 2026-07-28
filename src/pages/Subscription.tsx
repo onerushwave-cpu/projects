@@ -7,6 +7,7 @@ import { Card, PageHeader, Chip, SegmentedControl } from '../components/ui'
 import { LightBeamButton } from '../components/LightBeamButton'
 import { jmd } from '../lib/format'
 import { useStore } from '../lib/store'
+import { Modal } from '../components/Modal'
 import { Plan as TierPlan, PLAN_LABEL } from '../lib/rbac'
 
 type Cycle = 'monthly' | 'yearly'
@@ -109,6 +110,7 @@ function price(plan: Plan, cycle: Cycle): { amount: string; per: string; note?: 
 export default function Subscription() {
   const { data, setPlan } = useStore()
   const [cycle, setCycle] = useState<Cycle>('monthly')
+  const [showBilling, setShowBilling] = useState(false)
   const currentCard = PLAN_TO_CARD[data.plan]
 
   return (
@@ -150,7 +152,7 @@ export default function Subscription() {
               <span className="inline-flex items-center gap-1"><Users size={12} aria-hidden /> 3 of 5 team seats used</span>
             </p>
           </div>
-          <button className="btn-ghost !px-3 !py-2 text-xs">Manage billing</button>
+          <button className="btn-ghost !px-3 !py-2 text-xs" onClick={() => setShowBilling(true)}>Manage billing</button>
         </div>
       </Card>
 
@@ -300,6 +302,23 @@ export default function Subscription() {
           </div>
         ))}
       </div>
+      {showBilling && (
+        <Modal title="Billing" subtitle={`IrieAuto ${PLAN_LABEL[data.plan]} plan`} onClose={() => setShowBilling(false)}>
+          <div className="space-y-3 text-sm">
+            <div className="inset-well rounded-xl p-4 space-y-2">
+              <div className="flex justify-between"><span className="text-ink-mute">Plan</span><span className="font-semibold text-ink">{PLAN_LABEL[data.plan]}</span></div>
+              <div className="flex justify-between"><span className="text-ink-mute">Amount</span><span className="font-semibold text-ink tabular">{data.plan === 'free' ? 'Free' : `${jmd(data.plan === 'elite' ? 9800 : 4900)}/month`}</span></div>
+              <div className="flex justify-between"><span className="text-ink-mute">Next renewal</span><span className="font-semibold text-ink">{data.plan === 'free' ? '—' : 'Aug 16, 2026'}</span></div>
+              <div className="flex justify-between"><span className="text-ink-mute">Payment method</span><span className="font-semibold text-ink">{data.plan === 'free' ? '—' : 'Lynk · @irieautoworks'}</span></div>
+            </div>
+            <p className="text-xs text-ink-mute leading-relaxed">
+              Change plans anytime with the buttons on this page — the switch applies immediately. To change your
+              payment method or cancel, call (876) 926-4410 or use any of the payment options below the plan cards.
+            </p>
+            <button className="btn-primary sheen w-full" onClick={() => setShowBilling(false)}>Done</button>
+          </div>
+        </Modal>
+      )}
     </div>
   )
 }

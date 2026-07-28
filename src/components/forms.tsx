@@ -506,9 +506,9 @@ export function RecordPaymentModal({ invoice, onClose }: { invoice: Invoice; onC
 
 /* ------------------------------------------------------------------ thread */
 
-export function NewThreadModal({ onClose, onCreated }: { onClose: () => void; onCreated?: (id: string) => void }) {
+export function NewThreadModal({ onClose, onCreated, customerId: presetCustomerId }: { onClose: () => void; onCreated?: (id: string) => void; customerId?: string }) {
   const { data, addThread } = useStore()
-  const [customerId, setCustomerId] = useState(data.customers[0]?.id ?? '')
+  const [customerId, setCustomerId] = useState(presetCustomerId ?? data.customers[0]?.id ?? '')
   const [channel, setChannel] = useState<'WhatsApp' | 'SMS' | 'In-app'>('WhatsApp')
   const [message, setMessage] = useState('')
 

@@ -27,3 +27,16 @@ export function initials(name: string): string {
 
 /** Today inside the mock-data world. */
 export const TODAY = '2026-07-16'
+
+/** WhatsApp deep link — Jamaican numbers get the +1 prefix; without a
+ *  number WhatsApp opens its share chooser. */
+export function waLink(phone: string | undefined, text: string): string {
+  const digits = (phone ?? '').replace(/\D/g, '')
+  const target = digits.length === 10 ? `1${digits}` : digits
+  return `https://wa.me/${target}?text=${encodeURIComponent(text)}`
+}
+
+/** tel: link for click-to-call. */
+export function telLink(phone: string): string {
+  return `tel:+1${phone.replace(/\D/g, '')}`
+}

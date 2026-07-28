@@ -53,7 +53,28 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const { user, signOut } = useAuth()
   const { data } = useStore()
+  const [showNotifs, setShowNotifs] = useState(false)
   const unread = data.threads.reduce((s, t) => s + t.unread, 0)
+
+  const lowStock = data.parts.filter((p) => p.stock <= p.reorderAt)
+  const readyJobs = data.jobs.filter((j) => j.status === 'ready')
+  const overdue = data.invoices.filter((i) => i.status === 'overdue')
+  const notifications = [
+    ...readyJobs.map((j) => ({
+      id: `r${j.id}`, to: '/jobs', tone: 'bg-status-good',
+      text: `${j.title} is ready for pickup — let the customer know.`,
+    })),
+    ...(unread > 0
+      ? [{ id: 'unread', to: '/messages', tone: 'bg-azure-500', text: `${unread} unread message${unread === 1 ? '' : 's'} from customers.` }]
+      : []),
+    ...overdue.map((i) => ({
+      id: `o${i.id}`, to: '/invoices', tone: 'bg-status-fail',
+      text: `${i.number} is overdue — send a reminder.`,
+    })),
+    ...(lowStock.length > 0
+      ? [{ id: 'stock', to: '/inventory', tone: 'bg-status-warn', text: `${lowStock.length} part${lowStock.length === 1 ? ' is' : 's are'} below the reorder point.` }]
+      : []),
+  ].slice(0, 6)
 
   return (
     <div className="min-h-screen flex">
@@ -154,13 +175,48 @@ export default function Layout({ children }: { children: ReactNode }) {
               Thursday, July 16, 2026 · <span className="text-ink-soft font-medium">Kingston</span>
             </div>
             <div className="flex items-center gap-3">
-              <button
-                className="relative w-9 h-9 rounded-xl bg-white border border-ice-300 shadow-card grid place-items-center text-ink-soft hover:text-ink card3d-press transition-colors"
-                aria-label="Notifications"
-              >
-                <Bell size={16} />
-                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-azure-400 border-2 border-white" aria-hidden />
-              </button>
+              <div className="relative">
+                <button
+                  onClick={() => setShowNotifs((v) => !v)}
+                  className="relative w-9 h-9 rounded-xl bg-white border border-ice-300 shadow-card grid place-items-center text-ink-soft hover:text-ink card3d-press transition-colors"
+                  aria-label="Notifications"
+                  aria-expanded={showNotifs}
+                >
+                  <Bell size={16} />
+                  {notifications.length > 0 && (
+                    <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-azure-400 border-2 border-white" aria-hidden />
+                  )}
+                </button>
+                {showNotifs && (
+                  <>
+                    <button
+                      className="fixed inset-0 z-40 cursor-default"
+                      onClick={() => setShowNotifs(false)}
+                      aria-label="Close notifications"
+                      tabIndex={-1}
+                    />
+                    <div className="absolute right-0 top-11 z-50 w-[300px] card3d p-2 animate-scale-in">
+                      <p className="px-3 pt-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-faint">
+                        Notifications
+                      </p>
+                      {notifications.length === 0 && (
+                        <p className="px-3 pb-3 text-xs text-ink-mute">All caught up — nothing needs attention.</p>
+                      )}
+                      {notifications.map((n) => (
+                        <NavLink
+                          key={n.id}
+                          to={n.to}
+                          onClick={() => setShowNotifs(false)}
+                          className="flex items-start gap-2.5 rounded-xl px-3 py-2.5 hover:bg-ice-100 transition-colors"
+                        >
+                          <span className={`mt-1 w-1.5 h-1.5 rounded-full shrink-0 ${n.tone}`} aria-hidden />
+                          <span className="text-xs text-ink-soft leading-snug">{n.text}</span>
+                        </NavLink>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
               <div className="flex items-center gap-2.5">
                 {user?.picture ? (
                   <img

@@ -3,6 +3,7 @@ import { Camera, Check, TriangleAlert, X, Eraser, Send, ImagePlus, Plus, Clipboa
 import { Card, PageHeader, Chip, Plate, Meter, EmptyState } from '../components/ui'
 import { Modal, Field, selectCls } from '../components/Modal'
 import { useStore } from '../lib/store'
+import { waLink } from '../lib/format'
 import { useAuth } from '../lib/auth'
 import { InspectionResult } from '../data/mock'
 
@@ -255,9 +256,16 @@ export default function Inspections() {
               </select>
             )}
             <button className="btn-ghost" onClick={() => setShowStart(true)}><Plus size={14} aria-hidden /> New</button>
-            <button className="btn-primary sheen">
+            <a
+              className="btn-primary sheen"
+              target="_blank" rel="noopener noreferrer"
+              href={waLink(
+                c?.phone,
+                `Inspection report — ${v ? `${v.year} ${v.make} ${v.model} (${v.plate})` : 'your vehicle'}: ${done}/${insp.items.length} points checked · ${fails} fail · ${warns} to watch. Full report from Irie Auto Works attached. Any questions, call (876) 926-4410.`,
+              )}
+            >
               <Send size={14} aria-hidden /> Send report
-            </button>
+            </a>
           </>
         }
       />
