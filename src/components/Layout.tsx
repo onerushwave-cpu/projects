@@ -2,7 +2,7 @@ import { ReactNode, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Wrench, ClipboardCheck, CalendarDays, Users, Car,
-  ReceiptText, Boxes, MessageSquare, ChartNoAxesColumn, ChevronLeft, Bell, Menu, Crown, LogOut, Lock,
+  ReceiptText, Boxes, MessageSquare, PhoneCall, ChartNoAxesColumn, ChevronLeft, Bell, Menu, Crown, LogOut, Lock,
 } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { hasAccess, PLAN_LABEL } from '../lib/rbac'
@@ -19,6 +19,7 @@ const NAV = [
   { to: '/invoices', label: 'Invoices', icon: ReceiptText },
   { to: '/inventory', label: 'Inventory', icon: Boxes },
   { to: '/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/dialer', label: 'AI Dialer', icon: PhoneCall },
   { to: '/analytics', label: 'Analytics', icon: ChartNoAxesColumn },
   { to: '/subscription', label: 'Subscription', icon: Crown },
 ]

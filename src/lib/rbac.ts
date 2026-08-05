@@ -16,6 +16,7 @@ export const ROUTE_MIN_PLAN: Record<string, Plan> = {
   '/inspections': 'pro',
   '/messages': 'pro',
   '/analytics': 'pro',
+  '/dialer': 'elite',
   '/subscription': 'free',
 }
 
