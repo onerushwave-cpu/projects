@@ -24,6 +24,8 @@ interface PendingCall {
 /** Registered by the dialer just before it asks Twilio to place the call. */
 const pending = new Map<string, PendingCall>()
 const live = new Map<string, CallSession>()
+/** AMD verdicts that arrived before the media stream did — applied on session start. */
+const pendingAmd = new Map<string, string>()
 
 export function registerPendingCall(callId: string, ctx: PendingCall) {
   pending.set(callId, ctx)
@@ -33,6 +35,21 @@ export function registerPendingCall(callId: string, ctx: PendingCall) {
 
 export function getSession(callId: string): CallSession | undefined {
   return live.get(callId)
+}
+
+/**
+ * Twilio's answering-machine verdict races the media stream and can arrive first.
+ * Holding it until the session exists is the difference between leaving a voicemail
+ * and talking to a beep for the full call duration.
+ */
+export function recordAnsweredBy(callId: string, answeredBy: string) {
+  const session = live.get(callId)
+  if (session) {
+    void session.handleAnsweredBy(answeredBy)
+    return
+  }
+  pendingAmd.set(callId, answeredBy)
+  setTimeout(() => pendingAmd.delete(callId), 2 * 60_000).unref?.()
 }
 
 export function liveSessionCount(): number {
@@ -60,6 +77,7 @@ export class CallSession {
   private utterance: UtteranceHandle | null = null
   private speakingSince = 0
   private turnActive = false
+  private turnSeq = 0
   private silenceTimer: NodeJS.Timeout | null = null
   private maxDurationTimer: NodeJS.Timeout | null = null
   private nudges = 0
@@ -98,6 +116,14 @@ export class CallSession {
       void this.wrapUp("I've taken enough of your time — thanks so much, and have a good one.")
     }, config.dialer.maxCallSeconds * 1000)
     this.maxDurationTimer.unref?.()
+
+    // If AMD already decided this is a machine, leave a message instead of greeting a beep.
+    const earlyAmd = pendingAmd.get(this.callId)
+    pendingAmd.delete(this.callId)
+    if (earlyAmd?.startsWith('machine')) {
+      await this.handleAnsweredBy(earlyAmd)
+      return
+    }
 
     const greeting = this.agent.greeting()
     this.logTurn('agent', greeting)
@@ -143,20 +169,42 @@ export class CallSession {
     this.ws.send(JSON.stringify({ event: 'clear', streamSid: this.streamSid }))
   }
 
-  /** Speak a fixed line and wait for the audio to be handed to Twilio. */
-  private async say(text: string): Promise<void> {
-    if (this.ended || !text.trim()) return
+  /**
+   * Every speaking turn takes a ticket. A turn that gets interrupted finishes
+   * awaiting its own audio afterwards, and without this it would tear down the
+   * turn that replaced it — leaving the new speech uninterruptible.
+   */
+  private beginTurn(): { seq: number; utt: UtteranceHandle } {
+    const seq = ++this.turnSeq
     const utt = this.tts.startUtterance({
       onAudio: (b64) => this.sendAudio(b64),
       onError: (err) => log.warn('tts error', { callId: this.callId, err: err.message }),
     })
     this.utterance = utt
     this.speakingSince = Date.now()
+    return { seq, utt }
+  }
+
+  /** True when this turn is still the current one. */
+  private isCurrent(seq: number): boolean {
+    return this.turnSeq === seq
+  }
+
+  private endTurn(seq: number, utt: UtteranceHandle) {
+    if (this.utterance === utt) this.utterance = null
+    if (!this.isCurrent(seq)) return
+    this.turnActive = false
+    this.sendMark(`turn-${seq}`)
+  }
+
+  /** Speak a fixed line and wait for the audio to be handed to Twilio. */
+  private async say(text: string): Promise<void> {
+    if (this.ended || !text.trim()) return
+    const { seq, utt } = this.beginTurn()
     utt.push(text)
     utt.end()
     await utt.done
-    this.utterance = null
-    this.sendMark(`turn-${Date.now()}`)
+    this.endTurn(seq, utt)
   }
 
   /* --------------------------------------------------------- listening */
@@ -210,12 +258,7 @@ export class CallSession {
     }
 
     this.turnActive = true
-    const utt = this.tts.startUtterance({
-      onAudio: (b64) => this.sendAudio(b64),
-      onError: (err) => log.warn('tts error', { callId: this.callId, err: err.message }),
-    })
-    this.utterance = utt
-    this.speakingSince = Date.now()
+    const { seq, utt } = this.beginTurn()
 
     let turn
     try {
@@ -224,12 +267,12 @@ export class CallSession {
       utt.end()
     }
     await utt.done
-    this.utterance = null
-    this.turnActive = false
+    this.endTurn(seq, utt)
 
     if (turn.text) this.logTurn('agent', turn.text)
-    this.sendMark(`turn-${Date.now()}`)
 
+    // Tool calls are honoured even if a newer turn has taken over — an opt-out or a
+    // booking the model already decided on must not be lost to an interruption.
     for (const action of turn.actions) {
       switch (action.type) {
         case 'do_not_call':
@@ -250,7 +293,7 @@ export class CallSession {
       return
     }
 
-    this.armSilenceTimer()
+    if (this.isCurrent(seq)) this.armSilenceTimer()
   }
 
   private onPlaybackComplete() {
@@ -277,20 +320,20 @@ export class CallSession {
       return
     }
     this.turnActive = true
-    const utt = this.tts.startUtterance({ onAudio: (b64) => this.sendAudio(b64) })
-    this.utterance = utt
-    this.speakingSince = Date.now()
-    const turn = await this.agent.prompt(
-      'The person has gone quiet. Check briefly whether they are still there, in one short sentence.',
-      (chunk) => utt.push(chunk),
-    )
-    utt.end()
+    const { seq, utt } = this.beginTurn()
+    let turn
+    try {
+      turn = await this.agent.prompt(
+        'The person has gone quiet. Check briefly whether they are still there, in one short sentence.',
+        (chunk) => utt.push(chunk),
+      )
+    } finally {
+      utt.end()
+    }
     await utt.done
-    this.utterance = null
-    this.turnActive = false
+    this.endTurn(seq, utt)
     if (turn.text) this.logTurn('agent', turn.text)
-    this.sendMark(`turn-${Date.now()}`)
-    this.armSilenceTimer()
+    if (this.isCurrent(seq)) this.armSilenceTimer()
   }
 
   /* ---------------------------------------------------- machine detection */

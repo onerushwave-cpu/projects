@@ -55,7 +55,11 @@ const TOOLS: Anthropic.Tool[] = [
         },
         summary: { type: 'string', description: 'Two sentences a human colleague could act on.' },
         sentiment: { type: 'string', enum: ['positive', 'neutral', 'negative'] },
-        callback_at: { type: 'string', description: 'When to try again, if they asked for a different time.' },
+        callback_at: {
+          type: 'string',
+          description:
+            'If they asked to be called back, the ISO 8601 timestamp for that slot in their local timezone (e.g. 2026-08-14T14:00:00). Work it out from what they said and the local time given above. Leave empty if they gave no time.',
+        },
       },
       required: ['result', 'summary'],
     },
@@ -170,14 +174,27 @@ export class ConversationAgent {
   }
 
   async respond(userText: string, onTextChunk: (chunk: string) => void): Promise<AgentTurn> {
-    this.messages.push({ role: 'user', content: userText })
+    this.pushUser(userText)
     return this.run(onTextChunk, 0)
   }
 
   /** Nudge after silence, without a user turn to answer. */
   async prompt(instruction: string, onTextChunk: (chunk: string) => void): Promise<AgentTurn> {
-    this.messages.push({ role: 'user', content: `[system: ${instruction}]` })
+    this.pushUser(`[system: ${instruction}]`)
     return this.run(onTextChunk, 0)
+  }
+
+  /**
+   * Two utterances can land back to back when a generation is aborted before it
+   * says anything. Merge them rather than stacking bare user turns.
+   */
+  private pushUser(text: string) {
+    const last = this.messages[this.messages.length - 1]
+    if (last?.role === 'user' && typeof last.content === 'string') {
+      last.content = `${last.content} ${text}`.trim()
+      return
+    }
+    this.messages.push({ role: 'user', content: text })
   }
 
   private async run(onTextChunk: (chunk: string) => void, depth: number): Promise<AgentTurn> {
@@ -203,7 +220,12 @@ export class ConversationAgent {
     } catch (err) {
       this.currentStream = null
       const aborted = err instanceof Error && /abort/i.test(err.message)
-      if (aborted) return { text, actions, shouldHangUp: false }
+      if (aborted) {
+        // Keep whatever was already spoken in history, so the next turn knows it
+        // was cut off mid-sentence instead of assuming the line was never said.
+        if (text.trim()) this.messages.push({ role: 'assistant', content: text.trim() })
+        return { text, actions, shouldHangUp: false }
+      }
       log.error('generation failed', { callId: this.callId, err: String(err) })
       // Never leave dead air on a live call.
       const fallback = 'Sorry, I lost you for a second there. Could you say that again?'

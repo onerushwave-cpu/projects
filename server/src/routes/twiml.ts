@@ -3,7 +3,7 @@ import { engine } from '../campaign.js'
 import { logger } from '../logger.js'
 import { store } from '../store.js'
 import { outboundTwiml, verifyTwilioSignature } from '../telephony/twilio.js'
-import { getSession } from '../voice/session.js'
+import { recordAnsweredBy } from '../voice/session.js'
 
 const log = logger('twiml')
 export const twimlRouter = Router()
@@ -33,7 +33,7 @@ twimlRouter.post('/amd', (req, res) => {
   const callId = callIdOf(req)
   const answeredBy = String(req.body?.AnsweredBy ?? '')
   log.info('amd result', { callId, answeredBy })
-  void getSession(callId)?.handleAnsweredBy(answeredBy)
+  recordAnsweredBy(callId, answeredBy)
   res.sendStatus(204)
 })
 

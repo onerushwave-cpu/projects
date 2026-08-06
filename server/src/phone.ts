@@ -137,6 +137,9 @@ export function maskPhone(e164: string): string {
   const digits = e164.replace(/\D/g, '')
   if (digits.length < 6) return '•••'
   const last4 = digits.slice(-4)
+  if (digits.length === 11 && digits.startsWith('1')) {
+    return `+1 ${digits.slice(1, 4)} •••-${last4}`
+  }
   const head = digits.slice(0, digits.length - 4)
   const prefix = head.length > 4 ? head.slice(0, head.length - 3) : head
   return `+${prefix} •••-${last4}`

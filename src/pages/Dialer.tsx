@@ -69,7 +69,15 @@ export default function Dialer() {
         // SSE for the live transcript, plus a slow poll so a dropped stream self-heals.
         unsubscribe = subscribe({
           onCampaign: (c) => setCampaign((prev) => (prev && prev.id === c.id ? c : prev)),
-          onCall: (c) => setCalls((prev) => [c, ...prev.filter((p) => p.id !== c.id)].slice(0, 50)),
+          onCall: (c) =>
+            setCalls((prev) => {
+              // Update in place — an older call finishing must not jump to the top.
+              const index = prev.findIndex((p) => p.id === c.id)
+              if (index === -1) return [c, ...prev].slice(0, 50)
+              const next = prev.slice()
+              next[index] = c
+              return next
+            }),
           onTranscript: ({ callId, turn }) =>
             setCalls((prev) => prev.map((c) => (c.id === callId ? { ...c, transcript: [...c.transcript, turn] } : c))),
           onLead: ({ lead }) => setLeads((prev) => prev.map((l) => (l.id === lead.id ? lead : l))),

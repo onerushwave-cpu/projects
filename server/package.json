@@ -13,7 +13,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "sheet:check": "tsx src/scripts/check-sheet.ts",
-    "voice:preview": "tsx src/scripts/voice-preview.ts"
+    "voice:preview": "tsx src/scripts/voice-preview.ts",
+    "test": "tsx src/selftest.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.65.0",

@@ -89,7 +89,7 @@ const CONVERSATIONS: Outcome[] = [
       ['agent', "Front or back, and is it a squeal or more of a grinding?"],
       ['lead', 'Front. Sort of a grinding.'],
       ['agent', "That usually means the pads are done. The inspection is free, so we'd confirm before touching anything."],
-      ['lead', 'Send me a price first on WhatsApp and I&apos;ll decide.'],
+      ['lead', "Send me a price first on WhatsApp and I'll decide."],
       ['agent', "Will do — someone will send that across today. Thanks for your time."],
     ],
   },
@@ -157,6 +157,8 @@ export function createDemoEngine() {
 
   const calls: CallRecord[] = []
   const listeners = new Set<(s: DemoSnapshot) => void>()
+  /** Per-call playback timers, tracked so unmounting mid-call does not leak them. */
+  const stepTimers = new Set<number>()
   let timer: number | null = null
   let cursor = 0
   let conversationIndex = 0
@@ -214,6 +216,7 @@ export function createDemoEngine() {
       const line = conversation.script[turn]
       if (!line) {
         window.clearInterval(step)
+        stepTimers.delete(step)
         call.status = conversation.result === 'no_answer' ? 'no_answer' : 'completed'
         call.durationSeconds = 18 + conversation.script.length * 7
         call.outcome = { result: conversation.result, summary: conversation.summary, appointmentAt: conversation.appointment }
@@ -227,6 +230,7 @@ export function createDemoEngine() {
       turn++
       emit()
     }, 1400)
+    stepTimers.add(step)
   }
 
   return {
@@ -270,6 +274,8 @@ export function createDemoEngine() {
     destroy() {
       if (timer) window.clearInterval(timer)
       timer = null
+      for (const id of stepTimers) window.clearInterval(id)
+      stepTimers.clear()
       listeners.clear()
     },
   }

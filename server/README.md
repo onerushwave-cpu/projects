@@ -49,6 +49,16 @@ You still need consent to call the people in your sheet, and you should scrub
 against the national DNC registry that applies to you — this service only knows
 about numbers it has been told about.
 
+## Checking the rules hold
+
+```bash
+npm test
+```
+
+Runs the self-checks over the logic that decides who gets called and when —
+calling windows across timezones, opt-out phrase matching, retry timing, number
+parsing, and the disclosure. No framework, no network, no credentials needed.
+
 ## Setup
 
 ### 1. Install

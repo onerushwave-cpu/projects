@@ -355,6 +355,27 @@ class DialerEngine {
     this.applyOutcome(call.campaignId, call.leadId, { ...outcome, sentiment: 'neutral' }, callId)
   }
 
+  /**
+   * When to try again. A lead who named a time gets that time — calling someone back
+   * seconds after they asked for Friday is the fastest way to earn a complaint. An
+   * unparseable answer falls back to the standard retry gap rather than to "now".
+   */
+  private nextAttemptAt(outcome: CallOutcome, lead: Lead): DateTime {
+    const now = DateTime.utc()
+    const fallback = now.plus({ minutes: config.dialer.retryMinutes })
+    if (!outcome.callbackAt) return fallback
+
+    const zone = lead.timezone || config.compliance.defaultTimezone
+    const requested = DateTime.fromISO(outcome.callbackAt, { zone })
+    if (!requested.isValid) {
+      log.debug('callback time not parseable, using the standard retry gap', { leadId: lead.id })
+      return fallback
+    }
+    // Never sooner than a few minutes out, and never accept a time already past.
+    const floor = now.plus({ minutes: 15 })
+    return requested.toUTC() < floor ? fallback : requested.toUTC()
+  }
+
   /** Writes an outcome to the lead, schedules any retry, and pushes it to the sheet. */
   applyOutcome(campaignId: string, leadId: string, outcome: CallOutcome, callId?: string) {
     const campaign = store.getCampaign(campaignId)
@@ -362,9 +383,7 @@ class DialerEngine {
     if (!campaign || !lead) return
 
     const retryable = RETRYABLE.has(outcome.result) && lead.attempts < config.dialer.maxAttempts
-    const nextEligibleAt = retryable
-      ? DateTime.utc().plus({ minutes: outcome.callbackAt ? 0 : config.dialer.retryMinutes }).toISO() ?? undefined
-      : undefined
+    const nextEligibleAt = retryable ? this.nextAttemptAt(outcome, lead).toISO() ?? undefined : undefined
 
     store.updateLead(campaignId, leadId, {
       status: outcome.result,

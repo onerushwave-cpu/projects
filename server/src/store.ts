@@ -160,8 +160,23 @@ class Store extends EventEmitter {
 
   putCall(call: CallRecord) {
     this.calls.set(call.id, call)
+    this.pruneCalls()
     this.scheduleSave()
     this.emit('call', call)
+  }
+
+  /**
+   * Transcripts are the bulky part of a campaign and the sheet already has the
+   * outcomes, so keep a rolling window in memory rather than every call ever made.
+   */
+  private pruneCalls() {
+    const limit = 500
+    if (this.calls.size <= limit) return
+    for (const [id, call] of this.calls) {
+      if (this.calls.size <= limit) break
+      if (call.status === 'in_progress') continue // never evict a live call
+      this.calls.delete(id)
+    }
   }
 
   updateCall(id: string, patch: Partial<CallRecord>): CallRecord | undefined {
