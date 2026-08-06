@@ -13,6 +13,7 @@ import Vehicles from './pages/Vehicles'
 import Invoices from './pages/Invoices'
 import Inventory from './pages/Inventory'
 import Messages from './pages/Messages'
+import Dialer from './pages/Dialer'
 import Analytics from './pages/Analytics'
 import Subscription from './pages/Subscription'
 
@@ -39,6 +40,7 @@ function AppShell() {
         <Route path="/invoices" element={<Invoices />} />
         <Route path="/inventory" element={<Inventory />} />
         <Route path="/messages" element={<RequirePlan min="pro" feature="Messaging"><Messages /></RequirePlan>} />
+        <Route path="/dialer" element={<RequirePlan min="elite" feature="AI Dialer"><Dialer /></RequirePlan>} />
         <Route path="/analytics" element={<RequirePlan min="pro" feature="Analytics"><Analytics /></RequirePlan>} />
         <Route path="/subscription" element={<Subscription />} />
       </Routes>

@@ -17,6 +17,7 @@ white with a hint of silver, in a modern, subtle-3D interface.
 | **Invoices & Estimates** | GCT-aware documents; Lynk, NCB Quisk, Bank Transfer, PayPal, and Cash |
 | **Parts Inventory** | Smart low-stock indicators with reorder actions |
 | **Messaging** | WhatsApp / SMS / in-app communication center with working composer |
+| **AI Dialer** | Calls every lead in a Google Sheet with a cloned voice, live transcripts, outcomes written back to the row |
 | **Analytics** | Revenue vs target, service-line mix, payment mix, technician performance |
 
 ## Tech
@@ -57,6 +58,30 @@ Identity Services) plus a demo account for trying it out without setup.
 Until a client ID is configured, the login screen shows the demo entrance only.
 The Google ID token is currently decoded client-side for profile display; when
 a backend is added (Supabase/Lovable Cloud), verify the token server-side.
+
+## AI Dialer
+
+`server/` holds a companion service that dials the leads in a Google Sheet with a
+custom, human-sounding voice: Twilio for the call, Deepgram for hearing, Claude
+for the conversation, and an ElevenLabs cloned voice for speech — all streaming,
+so it interrupts and gets interrupted like a person. Outcomes are written back to
+the sheet row they came from.
+
+Compliance is wired in rather than optional: an AI disclosure is spoken before
+the opening line on every call, calling hours are checked in each lead's own
+timezone, spoken opt-outs end the call and stick, and any request for a human
+transfers immediately. See [`server/README.md`](server/README.md) for setup.
+
+```bash
+cd server && npm install && cp .env.example .env   # fill in the keys
+npm run sheet:check     # confirm the sheet reads correctly
+npm run voice:preview   # hear the voice before anyone else does
+npm run dev
+```
+
+The **AI Dialer** page runs against that service when `VITE_DIALER_API` points at
+it. Without it the page runs a simulation so the workflow is still explorable —
+no calls are placed.
 
 ## Run with Docker
 
